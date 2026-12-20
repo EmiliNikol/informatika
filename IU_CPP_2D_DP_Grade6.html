@@ -1,0 +1,280 @@
+<!doctype html><html lang="bg"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Двумерно динамично програмиране | 6. клас</title><style>*{box-sizing:border-box}body{margin:0;background:#f0f5fa;color:#203248;font:16px/1.65 system-ui,sans-serif}header{background:#173c65;color:white;padding:48px max(5%,calc((100% - 1040px)/2))}header h1{font-size:clamp(30px,5vw,47px);line-height:1.15;margin:10px 0}header p{color:#dcecff;max-width:760px}main{max-width:1100px;margin:auto;padding:20px}nav{background:white;border-bottom:1px solid #d5e0ed;padding:12px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}nav a{font-size:14px;color:#195c91;text-decoration:none}section{border:1px solid #d7e3ed;border-radius:14px;background:white;padding:25px;margin:18px 0;scroll-margin-top:12px}h2{font-size:26px;color:#17446e;line-height:1.3;margin-top:0}h3{color:#126a73}a{color:#165b9e}pre{background:#182b43;color:#e8f1ff;padding:16px;border-radius:9px;overflow:auto;line-height:1.55;font:14px/1.55 Consolas,monospace}code{font-family:Consolas,monospace}p code,td code{background:#e8f1f8;padding:2px 4px;color:#174e77}.demo{border:1px solid #b8d6e0;background:#f6fbfd;padding:17px;border-radius:12px;margin:16px 0}.controls{display:flex;align-items:end;flex-wrap:wrap;gap:9px;margin:12px 0}label{font-weight:600;display:block}input,button,textarea{font:inherit}input,textarea{padding:7px 9px;border:1px solid #afc4d6;border-radius:6px;max-width:100%}input[type=number]{width:75px}textarea{width:100%;font-family:Consolas,monospace;resize:vertical}button{background:white;color:#174e78;border:1px solid #246f8c;border-radius:7px;padding:8px 12px;cursor:pointer}button.primary{background:#176e86;color:white}button:disabled{opacity:.4;cursor:default}.matrix{display:grid;gap:5px;width:max-content;max-width:100%;margin:12px auto}.cell{display:flex;flex-direction:column;justify-content:center;align-items:center;width:clamp(34px,8vw,68px);min-height:53px;padding:3px;border:1px solid #bad0de;border-radius:6px;background:white;font-size:15px}.cell small{font-size:11px;color:#506b82}.cell b{font-size:20px}.cell.current{border:2px solid #225f9e;background:#225f9e;color:white}.cell.current small{color:#fff}.cell.source{background:#d7f4e3;border-color:#339569}.cell.future{color:#8499ac;background:#edf2f7}.cell.block{background:#fedddd;color:#8f2929}.cell.path{box-shadow:inset 0 0 0 2px #c58b1f;background:#fff2c9}.cell.head{background:transparent;border:0;min-height:25px;font-size:13px;font-weight:bold}.legend{font-size:13px;color:#566b83}.result{font-weight:650;color:#126a73;font-size:18px;min-height:25px}.error,.bad{color:#b42318}.good{color:#16703e}.codewalk{padding:10px 0}.codewalk div{padding:1px 14px;white-space:pre;overflow:auto}.codewalk .active{background:#fbd879;color:#182b43;font-weight:bold}.note{border-left:4px solid #e8a82f;padding:12px;background:#fff8e6;margin:13px 0}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}.diagram svg{width:100%;max-height:300px}details{border:1px solid #d8e3ed;border-radius:8px;margin:10px 0;padding:10px 14px}summary{cursor:pointer;font-weight:650;color:#174e78}.task{border-left:4px solid #177b80;padding:2px 14px;margin:20px 0}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #d8e3ed;padding:9px;text-align:left}th{background:#e5eff8}.quiz fieldset{border:0;border-bottom:1px solid #d8e3ed;padding:12px 0}.quiz legend{font-weight:bold}.quiz label{font-weight:400}.muted{color:#526c83;font-size:14px}footer{color:#526c83;text-align:center;padding:25px}.badge{display:inline-block;background:#e6f0fb;color:#225f9e;border-radius:9px;padding:4px 10px;font-size:13px;font-weight:700}@media(max-width:600px){main{padding:10px}section{padding:15px}.demo{padding:10px}.cell{width:clamp(31px,8.5vw,58px);min-height:46px}.cell b{font-size:15px}}@media print{body{background:white}header{color:#203248;background:white;padding:12px}header p{color:#203248}nav,button{display:none}section{border:0;padding:10px}pre{white-space:pre-wrap;background:#eef2f6;color:#111}}</style></head><body><header><div>СЪСТЕЗАТЕЛНА ИНФОРМАТИКА · 6. КЛАС</div><h1>Двумерно динамично програмиране</h1><p>От броене на пътища до оптимални маршрути. Основни задачи и две предизвикателства.</p></header><nav><a href="#intro">1. От едномерно към двумерно DP</a><a href="#count">2. Броене на пътища</a><a href="#monkey">3. Маймунка</a><a href="#blocked">4. Препятствия</a><a href="#max">5. Максимална и минимална сума</a><a href="#econ">6. Икономичната маймунка</a><a href="#metro">7. Метро</a><a href="#practice">8. Самостоятелна работа</a><a href="#links">9. Състезателни задачи с връзки</a><a href="#quiz">10. Проверка на знанията</a><a href="#summary">11. Запомни</a></nav><main><section id="intro"><h2>1. От едномерно към двумерно DP</h2><p>В едномерната динамика пазехме отговор за всяка позиция: <code>dp[i]</code>. В двумерната пазим отговор за всяка клетка: <code>dp[i][j]</code>.</p><div class="two"><div><h3>Едномерно DP</h3><div style="font-size:24px;color:#206497">1 → 1 → 2 → 3 → 5</div><p>Един индекс – позиция.</p></div><div><h3>Двумерно DP</h3><table style="max-width:250px;text-align:center"><tr><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td style="background:#d7f4e3">2</td><td style="background:#d7f4e3">3</td></tr><tr><td>1</td><td style="background:#d7f4e3">3</td><td style="background:#225f9e;color:white">6</td></tr></table><p>Два индекса – ред и стълб.</p></div></div><p>Ще движим робот надясно или надолу. Не се връщаме назад. Винаги можем да пресметнем клетка, след като сме пресметнали нейните предходници.</p><div class="note"><b>Пет въпроса:</b> Какво означава dp[i][j]? Кои стойности знаем предварително? От кои клетки идваме? В какъв ред пресмятаме? Къде е отговорът?</div></section><section id="count"><h2>2. Броене на пътища</h2><p>От горната лява клетка (0,0) стигаме до долната дясна (n−1,m−1), като се движим само надясно и надолу. Нека dp[i][j] е броят на различните пътища до (i,j). Последният ход е отгоре или отляво.</p><p><b>dp[i][j] = dp[i−1][j] + dp[i][j−1]</b></p><p>Начало dp[0][0]=1: има един начин да останем в началото. По първия ред и първия стълб има по един път, понеже е възможна само една посока. Проверяваме границите преди достъп.</p><div class="demo" id="basic" data-mode="count"><h3>Запълни матрицата стъпка по стъпка</h3><div class="controls"><label>Редове n <input class="n" type="number" min="1" max="7" value="3"></label><label>Стълбове m <input class="m" type="number" min="1" max="7" value="3"></label></div><button class="primary build">Нов пример / пресметни</button><div class="error" role="alert"></div><p class="legend">Синьо – текущо състояние · зелено – предходни състояния · сиво – още неизчислени · жълто – възстановен оптимален път</p><div class="diagram"></div><div class="matrix"></div><div class="result" aria-live="polite"></div><div class="explain"></div><pre class="codewalk"></pre><div class="controls"><label>Предвиди следващото dp<input class="guess" size="8" inputmode="decimal"></label><button class="check">Провери</button><span class="feedback" aria-live="polite"></span></div><div class="controls"><button class="reset">↺ Начало</button><button class="prev">← Назад</button><button class="next primary">Следваща клетка →</button><button class="end">Край</button></div><div class="answer result"></div></div><pre><code>#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+long long dp[31][31];
+int main() {
+    int n,m; cin &gt;&gt; n &gt;&gt; m;
+    dp[0][0] = 1;
+    for (int i=0; i&lt;n; i++)
+        for (int j=0; j&lt;m; j++) {
+            if(i==0 &amp;&amp; j==0) continue;
+            if(i&gt;0) dp[i][j] += dp[i-1][j];
+            if(j&gt;0) dp[i][j] += dp[i][j-1];
+        }
+    cout &lt;&lt; dp[n-1][m-1];
+}</code></pre><p>За n,m ≤ 30, броят се побира в long long. Време O(n·m), памет O(n·m). При по-големи ограничения проверяваме дали се изисква модул или друг начин за представяне на големи числа.</p></section><section id="monkey"><h2>3. Маймунка</h2><span class="badge">НОИ 2006 · група B · задача 18</span><p>Маймунката тръгва от югозападния ъгъл и скача само на изток или север. При правоъгълна област M×N има M+1 палми по хоризонтала и N+1 по вертикала. Има точно M източни и N северни скока. Пазим dp[i][j] за i северни и j източни скока. Визуализацията обръща редовете, за да виждаме севера нагоре.</p><div class="demo" id="monkey" data-mode="monkey"><h3>Маймунка: от палма до палма</h3><div class="controls"><label>Стъпки на изток M <input class="n" type="number" min="1" max="7" value="2"></label><label>Стъпки на север N <input class="m" type="number" min="1" max="7" value="2"></label></div><button class="primary build">Нов пример / пресметни</button><div class="error" role="alert"></div><p class="legend">Синьо – текущо състояние · зелено – предходни състояния · сиво – още неизчислени · жълто – възстановен оптимален път</p><div class="diagram"></div><div class="matrix"></div><div class="result" aria-live="polite"></div><div class="explain"></div><pre class="codewalk"></pre><div class="controls"><label>Предвиди следващото dp<input class="guess" size="8" inputmode="decimal"></label><button class="check">Провери</button><span class="feedback" aria-live="polite"></span></div><div class="controls"><button class="reset">↺ Начало</button><button class="prev">← Назад</button><button class="next primary">Следваща клетка →</button><button class="end">Край</button></div><div class="answer result"></div></div><p>Примерът M=N=2 има шест пътя: ИИСС, ИСИС, ИССИ, СИИС, СИСИ, ССИИ (И – изток, С – север).</p><div id="sixPaths" class="two"></div><p>Отговорът е dp[N][M]. При M=N=2 това е dp[2][2]=6.</p><pre><code>#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+long long dp[11][11];
+int main() {
+    int M, N;
+    cin &gt;&gt; M &gt;&gt; N;
+    dp[0][0] = 1;
+    for (int i = 0; i &lt;= N; i++) {
+        for (int j = 0; j &lt;= M; j++) {
+            if (i == 0 &amp;&amp; j == 0) continue;
+            if (i &gt; 0) dp[i][j] += dp[i-1][j];
+            if (j &gt; 0) dp[i][j] += dp[i][j-1];
+        }
+    }
+    cout &lt;&lt; dp[N][M] &lt;&lt; &#x27;\n&#x27;;
+}</code></pre></section><section id="blocked"><h2>4. Препятствия</h2><p>Ако дадена клетка е забранена, няма път до нея: <code>dp[i][j] = 0</code>. За всички останали събираме допустимите предходни стойности. Включително по първия ред и стълб: препятствие там може да прекъсне всички следващи пътища.</p><div class="demo" id="blocked" data-mode="blocked"><h3>Пътища около препятствия</h3><label>Матрица (1 – свободна, 0 – забранена; до 7×7)<textarea class="data" rows="4">1 1 1 1
+1 0 1 1
+1 1 1 1</textarea></label><p class="muted">Можеш да редактираш матрицата или да щракнеш върху клетка, за да я превключиш.</p><button class="primary build">Нов пример / пресметни</button><div class="error" role="alert"></div><p class="legend">Синьо – текущо състояние · зелено – предходни състояния · сиво – още неизчислени · жълто – възстановен оптимален път</p><div class="diagram"></div><div class="matrix"></div><div class="result" aria-live="polite"></div><div class="explain"></div><pre class="codewalk"></pre><div class="controls"><label>Предвиди следващото dp<input class="guess" size="8" inputmode="decimal"></label><button class="check">Провери</button><span class="feedback" aria-live="polite"></span></div><div class="controls"><button class="reset">↺ Начало</button><button class="prev">← Назад</button><button class="next primary">Следваща клетка →</button><button class="end">Край</button></div><div class="answer result"></div></div><pre><code>#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+long long dp[31][31];
+int a[31][31];
+int main() {
+    int n,m; cin &gt;&gt; n &gt;&gt; m;
+    for (int i=0; i&lt;n; i++)
+        for (int j=0; j&lt;m; j++) cin &gt;&gt; a[i][j];
+    for (int i=0; i&lt;n; i++)
+        for (int j=0; j&lt;m; j++) {
+            if (a[i][j]==0) continue;
+            if (i==0 &amp;&amp; j==0) { dp[i][j]=1; continue; }
+            if (i&gt;0) dp[i][j] += dp[i-1][j];
+            if (j&gt;0) dp[i][j] += dp[i][j-1];
+        }
+    cout &lt;&lt; dp[n-1][m-1];
+}</code></pre><p><b>Самопроверка:</b> какво се случва, ако началото или краят са забранени? Ако няма път, отговорът е 0. В руската задача „Попытка к бегству“ се извежда Impossible вместо 0 – прочети пълното условие.</p></section><section id="max"><h2>5. Максимална и минимална сума</h2><p>Във всяка клетка има монети. Роботът събира всички монети по пътя си, включително началото и края. Търси максимална сума. Сега <code>dp[i][j]</code> означава най-много монети, които могат да се съберат до клетката, а не брой пътища.</p><p><b>dp[i][j] = a[i][j] + max(dp[i−1][j], dp[i][j−1])</b></p><p>Началото е dp[0][0] = a[0][0]. По първия ред имаме само ляв предходник, а по първия стълб – само горен. Не приемаме липсващ предходник за 0, защото това би позволило да започнем от друга клетка (особено при отрицателни стойности).</p><div class="demo" id="max" data-mode="max"><h3>Съкровища: максимална сума</h3><label>Стойности в клетките (0–99, до 7×7)<textarea class="data" rows="4">1 1 2 1
+2 2 1 1
+2 1 2 1</textarea></label><button class="primary build">Нов пример / пресметни</button><div class="error" role="alert"></div><p class="legend">Синьо – текущо състояние · зелено – предходни състояния · сиво – още неизчислени · жълто – възстановен оптимален път</p><div class="diagram"></div><div class="matrix"></div><div class="result" aria-live="polite"></div><div class="explain"></div><pre class="codewalk"></pre><div class="controls"><label>Предвиди следващото dp<input class="guess" size="8" inputmode="decimal"></label><button class="check">Провери</button><span class="feedback" aria-live="polite"></span></div><div class="controls"><button class="reset">↺ Начало</button><button class="prev">← Назад</button><button class="next primary">Следваща клетка →</button><button class="end">Край</button></div><div class="answer result"></div></div><pre><code>#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int a[101][101];
+long long dp[101][101];
+int main() {
+    int n,m; cin &gt;&gt; n &gt;&gt; m;
+    for (int i=0; i&lt;n; i++)
+        for (int j=0; j&lt;m; j++) cin &gt;&gt; a[i][j];
+    dp[0][0] = a[0][0];
+    for (int i=0; i&lt;n; i++) {
+        for (int j=0; j&lt;m; j++) {
+            if (i==0 &amp;&amp; j==0) continue;
+            if (i==0) dp[i][j] = dp[i][j-1] + a[i][j];
+            else if (j==0) dp[i][j] = dp[i-1][j] + a[i][j];
+            else dp[i][j] = max(dp[i-1][j], dp[i][j-1]) + a[i][j];
+        }
+    }
+    cout &lt;&lt; dp[n-1][m-1];
+}</code></pre><p>За възстановяване на един оптимален път тръгваме от края и се връщаме към предходника с по-голяма dp стойност (при равенство избираме например горния), докато достигнем 0,0. Демонстрацията маркира пътя в жълто, когато достигне края.</p><p>Когато всяка клетка има цена за преминаване, търсим най-малко платени монети. Тук началната клетка също се плаща. Сменяме max с min, но не променяме началото или граничните проверки.</p><p><b>dp[i][j] = a[i][j] + min(dp[i−1][j], dp[i][j−1])</b></p><div class="demo" id="min" data-mode="min"><h3>Най-евтин маршрут през клетки</h3><label>Цени (0–99, до 7×7)<textarea class="data" rows="4">1 9 2 1
+2 2 8 1
+6 1 2 1</textarea></label><button class="primary build">Нов пример / пресметни</button><div class="error" role="alert"></div><p class="legend">Синьо – текущо състояние · зелено – предходни състояния · сиво – още неизчислени · жълто – възстановен оптимален път</p><div class="diagram"></div><div class="matrix"></div><div class="result" aria-live="polite"></div><div class="explain"></div><pre class="codewalk"></pre><div class="controls"><label>Предвиди следващото dp<input class="guess" size="8" inputmode="decimal"></label><button class="check">Провери</button><span class="feedback" aria-live="polite"></span></div><div class="controls"><button class="reset">↺ Начало</button><button class="prev">← Назад</button><button class="next primary">Следваща клетка →</button><button class="end">Край</button></div><div class="answer result"></div></div><pre><code>#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int a[101][101];
+long long dp[101][101];
+int main() {
+    int n,m; cin &gt;&gt; n &gt;&gt; m;
+    for (int i=0; i&lt;n; i++)
+        for (int j=0; j&lt;m; j++) cin &gt;&gt; a[i][j];
+    dp[0][0] = a[0][0];
+    for (int i=0; i&lt;n; i++) {
+        for (int j=0; j&lt;m; j++) {
+            if (i==0 &amp;&amp; j==0) continue;
+            if (i==0) dp[i][j] = dp[i][j-1] + a[i][j];
+            else if (j==0) dp[i][j] = dp[i-1][j] + a[i][j];
+            else dp[i][j] = min(dp[i-1][j], dp[i][j-1]) + a[i][j];
+        }
+    }
+    cout &lt;&lt; dp[n-1][m-1];
+}</code></pre><div class="note">Не е достатъчно всеки път да избираме по-евтината съседна клетка: последващите цени могат да направят този път по-скъп. DP сравнява пълните цени на пътищата до предходниците.</div></section><section id="econ"><h2>6. Икономичната маймунка</h2><span class="badge">Надграждане · адаптация на задача 19</span><p>При Икономичната маймунка цената е върху <b>скока между две палми</b>, а не върху палмата. Стартът не струва нищо. Различаваме северни ребра A и източни ребра B.</p><p>В предоставеното условие са посочени M·N числа за всяка посока, което не описва цените за всички гранични ребра. За да има еднозначно решение, тук използваме <b>учебен уточнен формат</b>: M стъпки на изток, N на север; A има N реда по M+1 цени, B има N+1 реда по M цени. Редовете се въвеждат от юг на север. A[i][j] е цената от (i,j) до (i+1,j), B[i][j] – до (i,j+1).</p><p><b>dp[i][j] = min(dp[i−1][j] + A[i−1][j], dp[i][j−1] + B[i][j−1])</b>, като проверяваме наличните предходници. Начало 0.</p><div class="demo" id="econ" data-mode="econ"><h3>Избери най-евтините скокове</h3><div class="controls"><label>Изток M <input class="n" type="number" min="1" max="7" value="2"></label><label>Север N <input class="m" type="number" min="1" max="7" value="2"></label></div><div class="two"><label>A – северни ребра<textarea class="edgeA" rows="3">3 1 4
+2 5 1</textarea></label><label>B – източни ребра<textarea class="edgeB" rows="4">2 4
+3 1
+5 2</textarea></label></div><p class="muted">При промяна на размерите въведи съответния брой редове и стълбове.</p><button class="primary build">Нов пример / пресметни</button><div class="error" role="alert"></div><p class="legend">Синьо – текущо състояние · зелено – предходни състояния · сиво – още неизчислени · жълто – възстановен оптимален път</p><div class="diagram"></div><div class="matrix"></div><div class="result" aria-live="polite"></div><div class="explain"></div><pre class="codewalk"></pre><div class="controls"><label>Предвиди следващото dp<input class="guess" size="8" inputmode="decimal"></label><button class="check">Провери</button><span class="feedback" aria-live="polite"></span></div><div class="controls"><button class="reset">↺ Начало</button><button class="prev">← Назад</button><button class="next primary">Следваща клетка →</button><button class="end">Край</button></div><div class="answer result"></div></div><pre><code>#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int A[11][11], B[11][11];
+long long dp[11][11];
+int main() {
+    int M,N; cin &gt;&gt; M &gt;&gt; N;
+    // A[i][j]: (i,j) -&gt; (i+1,j), на север
+    for(int i=0;i&lt;N;i++)
+        for(int j=0;j&lt;=M;j++) cin &gt;&gt; A[i][j];
+    // B[i][j]: (i,j) -&gt; (i,j+1), на изток
+    for(int i=0;i&lt;=N;i++)
+        for(int j=0;j&lt;M;j++) cin &gt;&gt; B[i][j];
+    dp[0][0]=0;
+    for(int i=0;i&lt;=N;i++) {
+        for(int j=0;j&lt;=M;j++) {
+            if(i==0 &amp;&amp; j==0) continue;
+            if(i==0) dp[i][j]=dp[i][j-1]+B[i][j-1];
+            else if(j==0) dp[i][j]=dp[i-1][j]+A[i-1][j];
+            else dp[i][j]=min(dp[i-1][j]+A[i-1][j],
+                              dp[i][j-1]+B[i][j-1]);
+        }
+    }
+    cout &lt;&lt; dp[N][M];
+}</code></pre></section><section id="metro"><h2>7. Метро</h2><span class="badge">Предизвикателство · Timus 1119</span><p>Улиците имат дължина 100 метра между съседни кръстовища. В някои квартали е позволено да преминем по диагонал от югозапад на североизток. Диагоналът е 100√2 метра, по-къс от два скока по 100 метра.</p><p>Може да пазим минимална дължина с double. Има и по-лесна целочислена идея: всеки диагонал спестява едно и също разстояние, затова търсим <b>максимален брой диагонали</b>. Ако d е този брой, дължината е 100·(N+M−2d)+100√2·d.</p><p>Състояние dp[i][j] – максимален брой диагонали до кръстовище (i,j). От северно/източно движение добавяме 0, от позволен диагонал – 1. При вътрешна клетка вземаме max на възможните преходи. За границите dp=0.</p><div class="demo" id="metro" data-mode="metro"><h3>Метро: включи и изключи диагонали</h3><div class="controls"><label>Изток N <input class="n" type="number" min="1" max="7" value="3"></label><label>Север M <input class="m" type="number" min="1" max="7" value="2"></label></div><label>Квартали с диагонал (x y на ред, от 1)<textarea class="data" rows="4">1 1
+3 2
+1 2</textarea></label><p class="muted">Диагоналът за (x,y) завършва в (ред y, стълб x).</p><button class="primary build">Нов пример / пресметни</button><div class="error" role="alert"></div><p class="legend">Синьо – текущо състояние · зелено – предходни състояния · сиво – още неизчислени · жълто – възстановен оптимален път</p><div class="diagram"></div><div class="matrix"></div><div class="result" aria-live="polite"></div><div class="explain"></div><pre class="codewalk"></pre><div class="controls"><label>Предвиди следващото dp<input class="guess" size="8" inputmode="decimal"></label><button class="check">Провери</button><span class="feedback" aria-live="polite"></span></div><div class="controls"><button class="reset">↺ Начало</button><button class="prev">← Назад</button><button class="next primary">Следваща клетка →</button><button class="end">Край</button></div><div class="answer result"></div></div><pre><code>#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+#include &lt;cmath&gt;
+using namespace std;
+int dp[1001][1001];
+bool diagonal[1001][1001];
+int main() {
+    int N,M,K; cin &gt;&gt; N &gt;&gt; M &gt;&gt; K;
+    while (K--) {
+        int x,y; cin &gt;&gt; x &gt;&gt; y;
+        diagonal[y][x]=true;
+    }
+    for (int i=0;i&lt;=M;i++)
+        for (int j=0;j&lt;=N;j++) {
+            if(i==0 || j==0) continue;
+            dp[i][j]=max(dp[i-1][j],dp[i][j-1]);
+            if(diagonal[i][j])
+                dp[i][j]=max(dp[i][j],dp[i-1][j-1]+1);
+        }
+    int d=dp[M][N];
+    double length=100.0*(M+N-2*d)+100.0*sqrt(2.0)*d;
+    cout &lt;&lt; llround(length);
+}</code></pre><p>Закръгляме само крайния отговор с llround. Примерът е 383 метра. <a target="_blank" rel="noopener" href="https://acm.timus.ru/problem.aspx?space=1&amp;num=1119">Оригинално условие и изпращане на решение</a>.</p></section><section id="practice"><h2>8. Самостоятелна работа</h2><article class="task"><span class="badge">Начално</span><h3>1. Робот в таблица</h3><p>Вход n m (1 ≤ n,m ≤ 30), брой редове и стълбове. От (0,0) до (n−1,m−1) само надясно/надолу. Изведи броя на пътищата.</p><div class="two"><div>Вход<pre><code>3 4</code></pre></div><div>Изход<pre><code>10</code></pre></div></div><details><summary>Подсказка</summary><p>Началото е 1; прибавяй предходните състояния само ако съществуват.</p></details><details><summary>Решение на C++</summary><pre><code>#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+long long dp[31][31];
+int main() {
+    int n,m; cin &gt;&gt; n &gt;&gt; m;
+    dp[0][0] = 1;
+    for (int i=0; i&lt;n; i++)
+        for (int j=0; j&lt;m; j++) {
+            if(i==0 &amp;&amp; j==0) continue;
+            if(i&gt;0) dp[i][j] += dp[i-1][j];
+            if(j&gt;0) dp[i][j] += dp[i][j-1];
+        }
+    cout &lt;&lt; dp[n-1][m-1];
+}</code></pre></details></article><article class="task"><span class="badge">Начално</span><h3>2. Градина с огради</h3><p>Вход n m (1 ≤ n,m ≤ 30), следват n реда с по m числа 0/1. Нула – забранена клетка, единица – свободна. Изведи броя пътища със същите движения.</p><div class="two"><div>Вход<pre><code>3 3
+1 1 1
+1 0 1
+1 1 1</code></pre></div><div>Изход<pre><code>2</code></pre></div></div><details><summary>Подсказка</summary><p>Забранена клетка получава 0.</p></details><details><summary>Решение на C++</summary><pre><code>#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+long long dp[31][31];
+int a[31][31];
+int main() {
+    int n,m; cin &gt;&gt; n &gt;&gt; m;
+    for (int i=0; i&lt;n; i++)
+        for (int j=0; j&lt;m; j++) cin &gt;&gt; a[i][j];
+    for (int i=0; i&lt;n; i++)
+        for (int j=0; j&lt;m; j++) {
+            if (a[i][j]==0) continue;
+            if (i==0 &amp;&amp; j==0) { dp[i][j]=1; continue; }
+            if (i&gt;0) dp[i][j] += dp[i-1][j];
+            if (j&gt;0) dp[i][j] += dp[i][j-1];
+        }
+    cout &lt;&lt; dp[n-1][m-1];
+}</code></pre></details></article><article class="task"><span class="badge">Средно</span><h3>3. Съкровища</h3><p>Вход n m (1 ≤ n,m ≤ 100), следват n реда с m цели числа от 0 до 100. Изведи максималната сума по път от горе вляво до долу вдясно, включително двете крайни клетки.</p><div class="two"><div>Вход<pre><code>3 3
+1 4 2
+2 1 8
+3 2 3</code></pre></div><div>Изход<pre><code>18</code></pre></div></div><details><summary>Подсказка</summary><p>Използвай max и прибави текущата стойност.</p></details><details><summary>Решение на C++</summary><pre><code>#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int a[101][101];
+long long dp[101][101];
+int main() {
+    int n,m; cin &gt;&gt; n &gt;&gt; m;
+    for (int i=0; i&lt;n; i++)
+        for (int j=0; j&lt;m; j++) cin &gt;&gt; a[i][j];
+    dp[0][0] = a[0][0];
+    for (int i=0; i&lt;n; i++) {
+        for (int j=0; j&lt;m; j++) {
+            if (i==0 &amp;&amp; j==0) continue;
+            if (i==0) dp[i][j] = dp[i][j-1] + a[i][j];
+            else if (j==0) dp[i][j] = dp[i-1][j] + a[i][j];
+            else dp[i][j] = max(dp[i-1][j], dp[i][j-1]) + a[i][j];
+        }
+    }
+    cout &lt;&lt; dp[n-1][m-1];
+}</code></pre></details></article><article class="task"><span class="badge">Средно</span><h3>4. Платени клетки</h3><p>Входът е като в задача 3. Изведи минималната сума по такъв път.</p><div class="two"><div>Вход<pre><code>2 3
+1 8 1
+3 2 4</code></pre></div><div>Изход<pre><code>10</code></pre></div></div><details><summary>Подсказка</summary><p>Използвай min, но по границите има само един предходник.</p></details><details><summary>Решение на C++</summary><pre><code>#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int a[101][101];
+long long dp[101][101];
+int main() {
+    int n,m; cin &gt;&gt; n &gt;&gt; m;
+    for (int i=0; i&lt;n; i++)
+        for (int j=0; j&lt;m; j++) cin &gt;&gt; a[i][j];
+    dp[0][0] = a[0][0];
+    for (int i=0; i&lt;n; i++) {
+        for (int j=0; j&lt;m; j++) {
+            if (i==0 &amp;&amp; j==0) continue;
+            if (i==0) dp[i][j] = dp[i][j-1] + a[i][j];
+            else if (j==0) dp[i][j] = dp[i-1][j] + a[i][j];
+            else dp[i][j] = min(dp[i-1][j], dp[i][j-1]) + a[i][j];
+        }
+    }
+    cout &lt;&lt; dp[n-1][m-1];
+}</code></pre></details></article><article class="task"><span class="badge">Надграждащо</span><h3>5. Икономичната маймунка – учебен вариант</h3><p>Използвай уточнения формат от раздел 6. M,N са от 1 до 10; всички цени 0–1000. Изведи минималната цена.</p><div class="two"><div>Вход<pre><code>2 2
+3 1 4
+2 5 1
+2 4
+3 1
+5 2</code></pre></div><div>Изход<pre><code>5</code></pre></div></div><details><summary>Подсказка</summary><p>Плащаме на ребрата, а не в клетките.</p></details><details><summary>Решение на C++</summary><pre><code>#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int A[11][11], B[11][11];
+long long dp[11][11];
+int main() {
+    int M,N; cin &gt;&gt; M &gt;&gt; N;
+    // A[i][j]: (i,j) -&gt; (i+1,j), на север
+    for(int i=0;i&lt;N;i++)
+        for(int j=0;j&lt;=M;j++) cin &gt;&gt; A[i][j];
+    // B[i][j]: (i,j) -&gt; (i,j+1), на изток
+    for(int i=0;i&lt;=N;i++)
+        for(int j=0;j&lt;M;j++) cin &gt;&gt; B[i][j];
+    dp[0][0]=0;
+    for(int i=0;i&lt;=N;i++) {
+        for(int j=0;j&lt;=M;j++) {
+            if(i==0 &amp;&amp; j==0) continue;
+            if(i==0) dp[i][j]=dp[i][j-1]+B[i][j-1];
+            else if(j==0) dp[i][j]=dp[i-1][j]+A[i-1][j];
+            else dp[i][j]=min(dp[i-1][j]+A[i-1][j],
+                              dp[i][j-1]+B[i][j-1]);
+        }
+    }
+    cout &lt;&lt; dp[N][M];
+}</code></pre></details></article></section><section id="links"><h2>9. Състезателни задачи с връзки</h2><p>Прочети оригиналните условия и спазвай техния вход и изход. Задачите са подредени от базови към по-сложни.</p><table><tr><th>Задача</th><th>Техника</th></tr><tr><td>Маймунка – НОИ 2006 (условие от предоставения материал)</td><td>Броене на пътища по възли</td></tr><tr><td><a href="https://informatics.mccme.ru/mod/statements/view.php?forceview=1&amp;id=12377" target="_blank" rel="noopener">№206 – Обход таблицы</a></td><td>Броене на пътища (достъпният преглед показва анализ; отвори пълното условие)</td></tr><tr><td><a href="https://informatics.mccme.ru/mod/statements/view.php?id=12167" target="_blank" rel="noopener">№2964 – Попытка к бегству</a></td><td>Препятствия; при 0 пътя – Impossible</td></tr><tr><td><a href="https://informatics.mccme.ru/mod/statements/view.php?id=12167&amp;chapterid=2965" target="_blank" rel="noopener">№2965 – Максимальная стоимость маршрута</a></td><td>Максимална сума</td></tr><tr><td><a href="https://informatics.mccme.ru/mod/statements/view.php?id=12167&amp;chapterid=2966" target="_blank" rel="noopener">№2966 – Вывести маршрут максимальной стоимости</a></td><td>Възстановяване на маршрут (достъпният преглед показва анализ)</td></tr><tr><td>Икономичната маймунка – учебен вариант в раздел 6</td><td>Цена на ребро</td></tr><tr><td><a href="https://acm.timus.ru/problem.aspx?space=1&amp;num=1119" target="_blank" rel="noopener">Timus 1119 – Метро</a></td><td>Диагонални преходи</td></tr></table><h3>Мравешки пасианс</h3><p><a href="https://arena.olimpiici.com/api/public/problems/495/pdf" target="_blank" rel="noopener">Оригинално PDF условие в Arena</a>. Връзката е предоставена от преподавателя; съдържанието не беше достъпно при проверката, затова тук няма преразказ или решение. Реши след прочит на оригинала.</p><p class="muted">Руският сайт е достъпен и през алтернативния домейн informatics.mccme.ru. За външни връзки е нужен интернет. За изпращане може да се изисква регистрация.</p></section><section id="quiz"><h2>10. Проверка на знанията</h2><div class="quiz" id="quizBox"></div><div class="controls"><button class="primary" id="grade">Провери</button><button id="clearQuiz">Нов опит</button><strong id="score" aria-live="polite"></strong></div></section><section id="summary"><h2>11. Запомни</h2><table><tr><th>Тип задача</th><th>Преход (вътрешна клетка)</th><th>Начало</th></tr><tr><td>Брой пътища</td><td>dp[i−1][j] + dp[i][j−1]</td><td>1</td></tr><tr><td>Препятствия</td><td>0 при забрана, иначе сума</td><td>1, ако свободна</td></tr><tr><td>Максимална сума</td><td>a[i][j] + max(горе, ляво)</td><td>a[0][0]</td></tr><tr><td>Минимална цена в клетки</td><td>a[i][j] + min(горе, ляво)</td><td>a[0][0]</td></tr><tr><td>Цена на ребра</td><td>min(горе + цена, ляво + цена)</td><td>0</td></tr></table><p>Проверявай границите; не смесвай входна матрица a и dp. При броене внимавай за препълване. Всички алгоритми тук са O(n·m) по време и памет.</p></section></main><footer>Ученически интерактивен урок · C++ · авторски упражнения и състезателни източници</footer><script>const $=id=>document.getElementById(id);
+const grid=(n,m,v)=>Array.from({length:n},()=>Array(m).fill(v));
+function parseMatrix(text,max=99){let a=text.trim().split(/\n/).filter(x=>x.trim()).map(line=>line.trim().split(/\s+/).map(v=>{if(!/^\d+$/.test(v)||+v>max)throw Error('Въведи цели числа от 0 до '+max+'.');return +v}));if(!a.length||!a[0].length||a.length>8||a[0].length>8||a.some(r=>r.length!==a[0].length))throw Error('Матрицата трябва да е правоъгълна, с до 8 реда и стълба.');return a}
+function dim(raw){let x=Number(raw);if(!String(raw).trim()||!Number.isInteger(x)||x<1||x>7)throw Error('Размерите трябва да са от 1 до 7.');return x}
+function make(mode,opts){let n,m,a=null,A=null,B=null,diagonal=null,flip=['monkey','econ','metro'].includes(mode);if(mode==='count'){n=dim(opts.n);m=dim(opts.m)}else if(flip){m=dim(opts.n)+1;n=dim(opts.m)+1;if(mode==='econ'){A=parseMatrix(opts.A,1000);B=parseMatrix(opts.B,1000);if(A.length!==n-1||A[0].length!==m||B.length!==n||B[0].length!==m-1)throw Error(`A: ${n-1} реда × ${m} числа; B: ${n} реда × ${m-1} числа.`)}if(mode==='metro'){diagonal=grid(n,m,false);for(let line of opts.data.trim().split(/\n/).filter(x=>x.trim())){let parts=line.trim().split(/\s+/);if(parts.length!==2||parts.some(x=>!/^\d+$/.test(x)))throw Error('Въвеждай x y на отделни редове.');let [x,y]=parts.map(Number);if(x<1||x>=m||y<1||y>=n)throw Error('Координатите на квартала са извън решетката.');diagonal[y][x]=true}}}else{a=parseMatrix(opts.data,mode==='blocked'?1:99);n=a.length;m=a[0].length;if(n>7||m>7)throw Error('За тази демонстрация използвай до 7×7.');}
+let dp=grid(n,m,0),frames=[],parents=grid(n,m,null),counting=['count','monkey','blocked'].includes(mode);
+for(let i=0;i<n;i++)for(let j=0;j<m;j++){let sources=[],line=0,formula='',why='',value=0;let top=i>0?[i-1,j]:null,left=j>0?[i,j-1]:null;
+if(mode==='blocked'&&a[i][j]===0){formula='Забранена клетка: 0';why='Никакъв път не може да минава през нея.';line=0;}
+else if(i===0&&j===0){value=counting?1:(mode==='max'||mode==='min')?a[0][0]:0;formula='Начална стойност: '+value;why=counting?'Един празен път – вече сме на старта.':mode==='max'||mode==='min'?'Включваме стойността на стартовата клетка.':'Все още няма скокове.';line=1;}
+else{sources=[top,left].filter(Boolean);let vals=sources.map(([r,c])=>dp[r][c]);if(counting){value=vals.reduce((s,v)=>s+v,0);formula=vals.join(' + ')+' = '+value;why='Събираме броя на пътищата от всички съществуващи предходници.';line=2;}else if(mode==='metro'){if(diagonal[i][j]){sources.push([i-1,j-1]);vals.push(dp[i-1][j-1]+1);}value=Math.max(...vals);let b=vals.indexOf(value);parents[i][j]=sources[b];formula=`max(${vals.join(', ')}) = ${value}`;why=diagonal[i][j]?'Има позволен диагонал: към диагоналния предходник добавяме 1.':'Няма диагонал. Запазваме максималния брой от предходниците.';line=diagonal[i][j]?3:2;}else{let add=mode==='econ'?sources.map(([r,c])=>r===i?B[i][j-1]:A[i-1][j]):sources.map(()=>a[i][j]);let cost=vals.map((v,k)=>v+add[k]);value=mode==='max'?Math.max(...cost):Math.min(...cost);let b=cost.indexOf(value);parents[i][j]=sources[b];formula=(mode==='max'?'max':'min')+'('+vals.map((v,k)=>`${v} + ${add[k]}`).join(', ')+') = '+value;why=mode==='econ'?'Сравняваме целия досегашен разход плюс цената на последния скок.':'Избираме оптималната предходна стойност и добавяме текущата клетка.';line=sources.length===1?2:3;}}
+dp[i][j]=value;frames.push({i,j,sources,line,formula,why,value})}
+let path=[];if(!counting){let r=n-1,c=m-1;path.push([r,c]);while(parents[r][c]){[r,c]=parents[r][c];path.push([r,c])}path.reverse()};let answer=dp[n-1][m-1],meters=mode==='metro'?Math.round(100*(n+m-2-2*answer)+100*Math.SQRT2*answer):null;return {mode,n,m,a,A,B,diagonal,flip,dp,frames,path,answer,meters,counting};}
+const common=['if (забранена клетка) dp[i][j] = 0;','if (i == 0 && j == 0) dp[i][j] = 1;','if (i > 0) dp[i][j] += dp[i-1][j];\nif (j > 0) dp[i][j] += dp[i][j-1];'];
+const lines={count:['// Всички клетки са свободни.',common[1],common[2]],monkey:['// i: север, j: изток',common[1],common[2]],blocked:common,max:['// Клетките имат стойност a[i][j].','dp[0][0] = a[0][0];','if (i == 0) dp[i][j] = dp[i][j-1] + a[i][j];\nelse if (j == 0) dp[i][j] = dp[i-1][j] + a[i][j];','else dp[i][j] = max(dp[i-1][j], dp[i][j-1]) + a[i][j];'],min:['// Клетките имат цена a[i][j].','dp[0][0] = a[0][0];','if (i == 0) dp[i][j] = dp[i][j-1] + a[i][j];\nelse if (j == 0) dp[i][j] = dp[i-1][j] + a[i][j];','else dp[i][j] = min(dp[i-1][j], dp[i][j-1]) + a[i][j];'],econ:['// A: север, B: изток','dp[0][0] = 0;','if (i == 0) dp[i][j] = dp[i][j-1] + B[i][j-1];\nelse if (j == 0) dp[i][j] = dp[i-1][j] + A[i-1][j];','else dp[i][j] = min(dp[i-1][j] + A[i-1][j],\n                    dp[i][j-1] + B[i][j-1]);'],metro:['// Брой диагонали','dp[0][0] = 0;','if (i == 0 || j == 0) dp[i][j] = 0;\nelse dp[i][j] = max(dp[i-1][j], dp[i][j-1]);','if (diagonal[i][j])\n    dp[i][j] = max(dp[i][j], dp[i-1][j-1] + 1);']};
+function makeDiagram(d,k){if(!['monkey','econ','metro'].includes(d.mode))return '';let cx=j=>40+j*68,cy=i=>32+(d.n-1-i)*68,w=80+(d.m-1)*68,h=64+(d.n-1)*68;let f=d.frames[k],end=k===d.frames.length-1,svg=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Решетка с палми или кръстовища">`;const line=(r,c,i,j,color,width=2,dash='')=>`<line x1="${cx(c)}" y1="${cy(r)}" x2="${cx(j)}" y2="${cy(i)}" stroke="${color}" stroke-width="${width}" ${dash?'stroke-dasharray="'+dash+'"':''}/>`;for(let i=0;i<d.n;i++)for(let j=0;j<d.m;j++){if(i+1<d.n){svg+=line(i,j,i+1,j,'#b3c9da');if(d.A)svg+=`<text x="${cx(j)+10}" y="${cy(i)-32}" font-size="13" fill="#526b83">${d.A[i][j]}</text>`}if(j+1<d.m){svg+=line(i,j,i,j+1,'#b3c9da');if(d.B)svg+=`<text x="${cx(j)+34}" y="${cy(i)-9}" text-anchor="middle" font-size="13" fill="#526b83">${d.B[i][j]}</text>`}if(d.diagonal&&i>0&&j>0&&d.diagonal[i][j])svg+=line(i-1,j-1,i,j,'#138b80',3,'6 4');}if(end&&!d.counting)for(let k=1;k<d.path.length;k++)svg+=line(...d.path[k-1],...d.path[k],'#dba72b',5);for(let [r,c] of f.sources)svg+=line(r,c,f.i,f.j,'#36a26d',4);for(let i=0;i<d.n;i++)for(let j=0;j<d.m;j++){let active=f.i===i&&f.j===j,start=i===0&&j===0,goal=i===d.n-1&&j===d.m-1;svg+=`<circle cx="${cx(j)}" cy="${cy(i)}" r="${active?12:8}" fill="${active?'#225f9e':start?'#168453':goal?'#d89a17':'#d6e4ee'}" stroke="#63809c"/><text x="${cx(j)}" y="${cy(i)+22}" font-size="10" text-anchor="middle" fill="#304d65">${start?'Старт':goal?'Цел':`${i},${j}`}</text>`}return svg+'</svg>'}
+function mount(el){const q=s=>el.querySelector(s);let d,k=0;function draw(){const f=d.frames[k],end=k===d.frames.length-1;let html='';const cell=(txt,cl)=>`<div class="cell ${cl}">${txt}</div>`;html+=cell('i / j','head');for(let j=0;j<d.m;j++)html+=cell(j,'head');for(let row=0;row<d.n;row++){let i=d.flip?d.n-1-row:row;html+=cell(i,'head');for(let j=0;j<d.m;j++){let at=i*d.m+j,blocked=d.mode==='blocked'&&d.a[i][j]===0,current=i===f.i&&j===f.j,source=f.sources.some(([r,c])=>r===i&&c===j),path=end&&d.path.some(([r,c])=>r===i&&c===j);let cl=(blocked?'block ': '')+(current?'current':at>k?'future':source?'source':path?'path':'');let sub=d.a?(d.mode==='blocked'?(blocked?'затворена':'свободна'):'a='+d.a[i][j]):i===0&&j===0?'Старт':i===d.n-1&&j===d.m-1?'Цел':`${i},${j}`;let content=`<small>${sub}</small><b>${at>k?'?':d.dp[i][j]}</b>`;html+=d.mode==='blocked'?`<button class="cell ${cl}" data-i="${i}" data-j="${j}" aria-label="Клетка ${i}, ${j}; превключване">${content}</button>`:cell(content,cl)}}q('.matrix').style.gridTemplateColumns=`repeat(${d.m+1},auto)`;q('.matrix').innerHTML=html;if(d.mode==='blocked')q('.matrix').querySelectorAll('button').forEach(b=>b.onclick=()=>{let i=+b.dataset.i,j=+b.dataset.j;d.a[i][j]=1-d.a[i][j];q('.data').value=d.a.map(r=>r.join(' ')).join('\n');build()});q('.diagram').innerHTML=makeDiagram(d,k);q('.result').textContent=`Стъпка ${k+1}/${d.frames.length} · dp[${f.i}][${f.j}]: ${f.formula}`;q('.explain').textContent=f.why;q('.codewalk').replaceChildren();lines[d.mode].forEach((line,i)=>{let div=document.createElement('div');div.textContent=line;div.className=i===f.line?'active':'';q('.codewalk').append(div)});q('.prev').disabled=k===0;q('.next').disabled=end;q('.guess').disabled=end;q('.check').disabled=end;q('.guess').value='';q('.feedback').textContent='';q('.answer').textContent=end?(d.mode==='metro'?`Краен отговор: ${d.answer} диагонала → ${d.meters} метра.`:`Краен отговор: dp[${d.n-1}][${d.m-1}] = ${d.answer}`):'';}
+function build(){try{let opts={n:q('.n')?.value,m:q('.m')?.value,data:q('.data')?.value,A:q('.edgeA')?.value,B:q('.edgeB')?.value};d=make(el.dataset.mode,opts);k=0;q('.error').textContent='';draw()}catch(e){q('.error').textContent=e.message+(d?' Показан е последният валиден пример.':'')}}q('.build').onclick=build;q('.reset').onclick=()=>{if(d){k=0;draw()}};q('.prev').onclick=()=>{if(d){k=Math.max(0,k-1);draw()}};q('.next').onclick=()=>{if(d){k=Math.min(d.frames.length-1,k+1);draw()}};q('.end').onclick=()=>{if(d){k=d.frames.length-1;draw()}};q('.check').onclick=()=>{if(!d||k===d.frames.length-1)return;let v=q('.guess').value.trim(),ok=v!==''&&Number(v)===d.frames[k+1].value;let feedback=q('.feedback');feedback.className='feedback '+(ok?'good':'bad');feedback.textContent=ok?'Вярно! Натисни следваща клетка.':'Опитай отново: провери предходниците на следващата клетка.'};build()}
+function six(){let paths=['ИИСС','ИСИС','ИССИ','СИИС','СИСИ','ССИИ'];$('sixPaths').innerHTML=paths.map(p=>{let x=22,y=103,d=`M${x} ${y}`;for(let ch of p){if(ch==='И')x+=40;else y-=40;d+=` L${x} ${y}`;}let nodes='';for(let i=0;i<3;i++)for(let j=0;j<3;j++)nodes+=`<circle cx="${22+j*40}" cy="${103-i*40}" r="4" fill="#176e86"/>`;return `<div style="border:1px solid #d8e3ed;border-radius:8px;text-align:center;padding:6px"><strong>${p}</strong><svg viewBox="0 0 124 120" style="width:100%;max-height:120px"><path d="${d}" stroke="#d49b1b" stroke-width="5" fill="none"/>${nodes}</svg></div>`}).join('')}
+document.querySelectorAll('[data-mode]').forEach(mount);six();
+const Q=[["Какво означава dp[i][j] в задача за броене?", ["Брой пътища до клетка (i,j)", "Стойност на входната клетка", "Брой редове"], 0, "Състоянието пази отговор до конкретната клетка."], ["Как инициализираме старта при броене?", ["0", "1", "n*m"], 1, "Един начин да останем в началото."], ["При движение надолу и надясно откъде идваме?", ["Отдолу и отдясно", "Отгоре и отляво", "От произволна клетка"], 1, "Последният ход идва от предходен ред или стълб."], ["Колко палми има по ширина M=2?", ["2", "3", "4"], 1, "M е броят скокове, не палмите."], ["Брой пътища в 3×3 клетки без препятствия?", ["4", "6", "9"], 1, "Точно два десни и два долни хода."], ["Ако клетката е забранена?", ["dp=1", "dp=0", "dp=-1"], 1, "Не може да се достигне."], ["При максимална сума използваме:", ["sum", "min", "max"], 2, "Избираме по-добрия предходник."], ["Начална цена при разход върху клетката, включително старта?", ["a[0][0]", "0", "1"], 0, "Плащаме началната клетка."], ["При цена върху скоковете стартът е:", ["1", "0", "A[0][0]+B[0][0]"], 1, "Предвижване още няма."], ["Сложност на основните алгоритми?", ["O(n+m)", "O(n*m)", "O(2^(n+m))"], 1, "Всяка клетка се пресмята с константен брой операции."]];const root=$('quizBox');root.innerHTML=Q.map((q,i)=>`<fieldset><legend>${i+1}. ${q[0]}</legend>${q[1].map((x,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${x}</label>`).join('')}<div id="f${i}"></div></fieldset>`).join('');$('grade').onclick=()=>{let score=0;Q.forEach((q,i)=>{let v=document.querySelector(`input[name=q${i}]:checked`),ok=v&&+v.value===q[2],f=$('f'+i);if(ok)score++;f.className=ok?'good':'bad';f.textContent=(ok?'Вярно. ': 'Верен отговор: '+q[1][q[2]]+'. ')+q[3]});$('score').textContent=`Резултат: ${score} / ${Q.length}`};$('clearQuiz').onclick=()=>{root.querySelectorAll('input').forEach(x=>x.checked=false);Q.forEach((_,i)=>$('f'+i).textContent='');$('score').textContent=''};
+</script></body></html>

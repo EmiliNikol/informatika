@@ -1,0 +1,270 @@
+<!doctype html><html lang="bg"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Структури в C++ | 6. клас</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}body{margin:0;background:#f1f5f9;color:#203248;font:16px/1.65 system-ui,-apple-system,sans-serif}header{background:#163b61;color:white;padding:48px max(5%,calc((100% - 1000px)/2));}header h1{font-size:clamp(32px,5vw,48px);line-height:1.15;margin:10px 0}header p{max-width:680px;color:#dcecff}nav{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:7px;justify-content:center;background:#fff;border-bottom:1px solid #d5e0ed;padding:10px}nav a{font-size:14px;text-decoration:none;padding:5px 10px;border-radius:6px;color:#1b567e}nav a:hover{background:#e2eef8}main{max-width:1050px;margin:auto;padding:20px}section{background:white;border:1px solid #dbe5ed;border-radius:15px;padding:26px;margin:18px 0}h2{font-size:26px;line-height:1.3;color:#173b61;margin-top:0}h3{color:#17696c}a{color:#195caa}.demo{border:1px solid #bad5df;background:#f5fbfc;padding:18px;border-radius:12px;margin:15px 0}.controls{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:12px 0}label{display:block;font-weight:600}input,select,textarea,button{font:inherit}input,textarea,select{border:1px solid #b5c7d7;border-radius:7px;background:white;padding:8px;max-width:100%;color:#203248}input[type=number]{width:100px}textarea{width:100%;resize:vertical;font-family:Consolas,monospace}button{border:1px solid #246f8c;border-radius:8px;padding:8px 14px;background:white;color:#1a566c;cursor:pointer}button.primary{background:#176b80;color:white}button:disabled{opacity:.45;cursor:default}button:hover:not(:disabled){filter:brightness(.94)}pre{background:#14263c;color:#e8f1ff;padding:16px;border-radius:10px;overflow:auto;line-height:1.5;font:14px/1.55 Consolas,monospace}code{font-family:Consolas,monospace}p code,td code{background:#e9f1f8;padding:2px 4px;color:#164e78}.cards{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.record{border:1px solid #b8d2db;border-radius:10px;background:white;min-width:130px;flex:1;padding:12px}.record.hit{border:2px solid #206aaf;background:#e1efff}.record.best{border:2px solid #2b9662;background:#e0f6e8}.record.both{border:3px solid #206aaf;background:#e0f6e8}.record span{display:block;font-size:13px;color:#527089}.record strong{font-size:20px}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.field{background:white;border:1px solid #b7cbdc;border-radius:8px;padding:12px}.field b{display:block;color:#173b61;font-size:22px}.field small{color:#526b83}.result{color:#146765;font-weight:650;min-height:26px;overflow-wrap:anywhere}.error{color:#b42318;font-weight:600}.note{border-left:4px solid #e6a438;background:#fffae9;padding:12px 15px;margin:15px 0}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.codewalk{padding:10px 0}.codewalk div{padding:2px 12px;white-space:pre;overflow:auto}.codewalk .active{background:#fbd879;color:#17283c;font-weight:bold}.legend{color:#526a80;font-size:13px}.viz svg{width:100%;max-height:300px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #d8e3ec;text-align:left;padding:9px}th{background:#e7f0f7}details{border:1px solid #d6e0e9;border-radius:8px;margin:10px 0;padding:10px 14px}summary{cursor:pointer;color:#175777;font-weight:650}.task{border-left:4px solid #176b80;padding-left:14px;margin:23px 0}.level{font-size:13px;color:#526b83;font-weight:600}.quiz fieldset{border:0;border-bottom:1px solid #dbe5ed;padding:12px 0}.quiz legend{font-weight:bold}.quiz label{font-weight:400}.good{color:#16713e}.bad{color:#b42318}.muted{color:#526b83;font-size:14px}footer{padding:25px;text-align:center;color:#526b83}@media(max-width:600px){main{padding:10px}section{padding:16px}nav{position:static}.demo{padding:12px}}@media print{body{background:white}header{background:white;color:#203248;padding:10px}header p{color:#203248}nav,button{display:none}section{border:0;padding:8px}pre{white-space:pre-wrap;background:#eef2f6;color:#111}}</style></head><body><header><div>СЪСТЕЗАТЕЛНА ИНФОРМАТИКА · ГРУПА D · 6. КЛАС</div><h1>Структури в C++</h1><p>От един запис до масив от структури, класиране, координати и дроби.</p></header><nav><a href="#intro">Защо използваме структури?</a><a href="#struct">Деклариране и полета</a><a href="#array">Масив от структури</a><a href="#sort">Сортиране по няколко критерия</a><a href="#geometry">Точки и правоъгълници</a><a href="#fractions">Обикновени дроби</a><a href="#tasks">Самостоятелна работа</a><a href="#olymp">Олимпиадни задачи</a><a href="#quiz">Провери знанията си</a><a href="#summary">Запомни</a></nav><main><section id="intro"><h2>1. Защо използваме структури?</h2><p>В състезание за всеки участник пазим име, точки и време. Три отделни масива могат да се разместят неволно. По-удобно е да обединим данните за един участник в един запис.</p><div class="two"><div><h3>Отделни масиви</h3><table><tr><th>name</th><th>points</th><th>minutes</th></tr><tr><td>Ani</td><td>80</td><td>25</td></tr><tr><td>Boris</td><td>95</td><td>30</td></tr></table></div><div><h3>Масив от структури</h3><div class="cards"><div class="record"><span>a[0]</span><strong>Ani</strong><div>80 т. · 25 мин.</div></div><div class="record"><span>a[1]</span><strong>Boris</strong><div>95 т. · 30 мин.</div></div></div></div></div><p><strong>Структурата</strong> е потребителски тип, който обединява няколко полета (данни) от един или различни типове. За разлика от масива, чиито елементи са от един тип, полетата могат да са например <code>string</code> и <code>int</code>.</p></section><section id="struct"><h2>2. Деклариране и полета</h2><pre><code>struct Student {
+    string name;
+    int points;
+    int minutes;
+};
+</code></pre><p>Декларацията създава тип <code>Student</code>, но още няма променлива от този тип. Не пропускай точката и запетаята след затварящата скоба.</p><pre><code>Student s;
+Student a = {&quot;Ani&quot;, 80, 25};
+s.name = &quot;Boris&quot;;
+s.points = 95;
+s.minutes = 30;
+cout &lt;&lt; s.name &lt;&lt; &quot; &quot; &lt;&lt; s.points;</code></pre><p>Операторът точка <code>.</code> дава достъп до поле. При инициализация със скоби стойностите следват реда на полетата.</p><div class="demo"><h3>Интерактивен запис: промяна на поле</h3><div class="controls"><label>Име<input id="sname" value="Ani" maxlength="20"></label><label>Точки<input id="spoints" type="number" min="0" max="300" value="80"></label><label>Време<input id="stime" type="number" min="0" max="1000" value="25"></label><button id="apply" class="primary">Запиши в s</button><button id="copy">t = s</button></div><div class="error" id="serr"></div><div id="structCards" class="two"></div><pre id="structCode"></pre><p class="muted">Копирай s в t, после промени s. Ще забележиш, че t не се променя.</p></div><pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+struct Student {
+    string name;
+    int points;
+    int minutes;
+};
+
+int main() {
+    Student s;
+    cin &gt;&gt; s.name &gt;&gt; s.points &gt;&gt; s.minutes;
+    cout &lt;&lt; s.name &lt;&lt; &quot; &quot; &lt;&lt; s.points &lt;&lt; &quot; &quot; &lt;&lt; s.minutes;
+}</code></pre><p>При <code>cin >> s.name</code> името е една дума. За име с интервали се използва <code>getline</code>. Не извеждаме цяла структура директно с <code>cout &lt;&lt; s</code>; извеждаме полетата.</p></section><section id="array"><h2>3. Масив от структури</h2><pre><code>Student a[1000];
+int n; cin &gt;&gt; n;
+for (int i = 0; i &lt; n; i++) {
+    cin &gt;&gt; a[i].name &gt;&gt; a[i].points &gt;&gt; a[i].minutes;
+}</code></pre><p>Всеки елемент <code>a[i]</code> е цяла структура. <code>a[i].points</code> е полето points на участника с индекс i. Индексите започват от 0.</p><div class="demo"><h3>Търсене на участник с най-много точки</h3><label>Вход (име точки минути на ред)<textarea id="rows" rows="5">Ani 80 25
+Boris 95 30
+Viki 95 20
+Dani 70 15</textarea></label><div class="controls"><button id="load" class="primary">Зареди данните</button></div><div id="arrerror" class="error"></div><p>При равенство избираме първия срещнат. Синьо: текущ запис. Зелено: най-добър запис до момента.</p><div id="searchCards" class="cards"></div><pre class="codewalk" id="searchCode"></pre><div id="searchState" class="result"></div><div class="controls"><button id="searchReset">Начало</button><button id="searchPrev">← Назад</button><button id="searchNext" class="primary">Следваща стъпка →</button><button id="searchEnd">Край</button></div></div><pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+struct Student {
+    string name;
+    int points;
+    int minutes;
+};
+
+int main() {
+    int n; cin &gt;&gt; n;
+    Student a[1000];
+    for (int i = 0; i &lt; n; i++)
+        cin &gt;&gt; a[i].name &gt;&gt; a[i].points &gt;&gt; a[i].minutes;
+    int best = 0;
+    for (int i = 1; i &lt; n; i++) {
+        if (a[i].points &gt; a[best].points)
+            best = i;
+    }
+    cout &lt;&lt; a[best].name &lt;&lt; &quot; &quot; &lt;&lt; a[best].points;
+}</code></pre><p>Сложност O(n) време; съхраненият масив заема O(n) памет. За намиране само на максимум може да пазим и един най-добър запис.</p></section><section id="sort"><h2>4. Сортиране по няколко критерия</h2><p>Правила за класиране: повече точки; при равенство – по-малко време; при ново равенство – име по възходящ лексикографски ред. Функцията за сравнение връща <code>true</code>, ако a трябва да бъде преди b.</p><pre><code>bool better(Student a, Student b) {
+    if (a.points != b.points)
+        return a.points &gt; b.points;
+    if (a.minutes != b.minutes)
+        return a.minutes &lt; b.minutes;
+    return a.name &lt; b.name;
+}
+</code></pre><p>Извикваме <code>sort(a, a + n, better);</code> (библиотека <code>&lt;algorithm&gt;</code>). При размяна преместваме целия запис.</p><div class="demo"><h3>Сравняване и сортиране стъпка по стъпка</h3><p>Използват се данните от предишната демонстрация. Избери два записа в падащите списъци, за да провериш функцията better.</p><div class="controls"><label>a<select id="left"></select></label><label>b<select id="right"></select></label><button id="compare">better(a,b)</button></div><div class="result" id="compareResult"></div><p>Визуализираме принципа със сортиране чрез съседни размени (bubble sort). В състезателен код предпочитаме std::sort.</p><div id="sortCards" class="cards"></div><pre class="codewalk" id="sortCode"></pre><div id="sortState" class="result"></div><div class="controls"><button id="sortReset">Начало</button><button id="sortPrev">← Назад</button><button id="sortNext" class="primary">Следваща стъпка →</button><button id="sortEnd">Край</button></div></div><pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+struct Student {
+    string name;
+    int points;
+    int minutes;
+};
+
+bool better(Student a, Student b) {
+    if (a.points != b.points)
+        return a.points &gt; b.points;
+    if (a.minutes != b.minutes)
+        return a.minutes &lt; b.minutes;
+    return a.name &lt; b.name;
+}
+
+int main() {
+    int n; cin &gt;&gt; n;
+    Student a[1000];
+    for (int i = 0; i &lt; n; i++)
+        cin &gt;&gt; a[i].name &gt;&gt; a[i].points &gt;&gt; a[i].minutes;
+    sort(a, a + n, better);
+    for (int i = 0; i &lt; n; i++)
+        cout &lt;&lt; a[i].name &lt;&lt; &quot; &quot; &lt;&lt; a[i].points
+             &lt;&lt; &quot; &quot; &lt;&lt; a[i].minutes &lt;&lt; &#x27;\n&#x27;;
+}</code></pre><div class="note">Не използвай >= в компаратор: better(a,a) трябва да връща false. Сравняваме по следващото поле само при равенство по предходното.</div><p>Bubble sort: O(n²). std::sort: O(n log n) сравнения. При сравняване на низове има и цена за сравняваните символи.</p></section><section id="geometry"><h2>5. Точки и правоъгълници</h2><p>В геометрични задачи координатите принадлежат на една точка. Структурата може да съдържа и други структури.</p><pre><code>struct Point {
+    int x, y;
+};
+
+struct Segment {
+    Point start, finish;
+};
+Segment s = {{1, 2}, {4, 3}};
+// s.start.x == 1</code></pre><p>Правоъгълник със страни, успоредни на осите, представяме чрез долен ляв и горен десен ъгъл. Ширина = x2−x1; височина = y2−y1.</p><pre><code>struct Rectangle {
+    int x1, y1, x2, y2;
+};
+
+long long area(Rectangle r) {
+    return 1LL * (r.x2 - r.x1) * (r.y2 - r.y1);
+}</code></pre><div class="demo"><h3>Координати, лице и периметър</h3><div class="controls"><label>x1<input type="number" id="x1" min="0" max="9" value="1"></label><label>y1<input type="number" id="y1" min="0" max="9" value="2"></label><label>x2<input type="number" id="x2" min="1" max="10" value="7"></label><label>y2<input type="number" id="y2" min="1" max="10" value="6"></label><button class="primary" id="rectRun">Начертай</button></div><div id="rectError" class="error"></div><div class="viz" id="rectViz"></div><div id="rectResult" class="result"></div><pre id="rectCode"></pre></div><p>Функцията <code>area(Rectangle r)</code> приема копие на структурата и връща лице. При големи данни <code>1LL</code> прави умножението от тип long long.</p></section><section id="fractions"><h2>6. Обикновени дроби</h2><p>Обикновена дроб е свързана двойка: числител и ненулев знаменател. За положителни знаменатели a/b &lt; c/d точно когато a·d &lt; c·b. Така избягваме неточностите при double.</p><pre><code>struct Fraction {
+    long long num, den;
+};
+
+bool lessFraction(Fraction a, Fraction b) {
+    return a.num * b.den &lt; b.num * a.den;
+}</code></pre><div class="demo"><h3>Сравняване и събиране на дроби</h3><div class="controls"><label>a.num<input id="an" type="number" value="2" min="0" max="100"></label><label>a.den<input id="ad" type="number" value="3" min="1" max="100"></label><label>b.num<input id="bn" type="number" value="3" min="0" max="100"></label><label>b.den<input id="bd" type="number" value="5" min="1" max="100"></label><button class="primary" id="fracRun">Пресметни</button></div><div class="error" id="fracErr"></div><div class="viz" id="fracViz"></div><div class="result" id="fracResult"></div><pre id="fracCode"></pre></div><p>За събиране: общ числител a.num*b.den + b.num*a.den, общ знаменател a.den*b.den. Съкращаваме чрез НОД. Функцията може да връща структура.</p><pre><code>long long gcd(long long a, long long b) {
+    while (b != 0) {
+        long long t = a % b; a = b; b = t;
+    }
+    return a;
+}
+Fraction add(Fraction a, Fraction b) {
+    Fraction c = {a.num*b.den + b.num*a.den, a.den*b.den};
+    long long g = gcd(c.num, c.den);
+    return {c.num/g, c.den/g};
+}</code></pre></section><section id="tasks"><h2>7. Самостоятелна работа</h2><article class="task"><div class="level">Начално</div><h3>1. Квадрат на разстоянието</h3><p>Дадени са целите координати x и y на точка P (−10⁶ ≤ x,y ≤ 10⁶). Изведи квадрата на разстоянието от P до началото на координатната система.</p><div class="two"><div>Примерен вход<pre><code>3 4</code></pre></div><div>Примерен изход<pre><code>25</code></pre></div></div><details><summary>Подсказка</summary><p>Използвай Point и формулата x²+y².</p></details><details><summary>Покажи решение на C++</summary><pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+struct Point {
+    int x, y;
+};
+
+int main() {
+    Point p; cin &gt;&gt; p.x &gt;&gt; p.y;
+    cout &lt;&lt; 1LL*p.x*p.x + 1LL*p.y*p.y;
+}</code></pre></details></article><article class="task"><div class="level">Начално</div><h3>2. Победител</h3><p>Вход: n (1 ≤ n ≤ 1000), следват n реда с уникално име без интервали, точки (0–300) и време (0–1000). Изведи името и точките на първия участник с максимални точки.</p><div class="two"><div>Примерен вход<pre><code>4
+Ani 80 25
+Boris 95 30
+Viki 95 20
+Dani 70 15</code></pre></div><div>Примерен изход<pre><code>Boris 95</code></pre></div></div><details><summary>Подсказка</summary><p>Пази индекса best. При равенство не го променяй.</p></details><details><summary>Покажи решение на C++</summary><pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+struct Student {
+    string name;
+    int points;
+    int minutes;
+};
+
+int main() {
+    int n; cin &gt;&gt; n;
+    Student a[1000];
+    for (int i = 0; i &lt; n; i++)
+        cin &gt;&gt; a[i].name &gt;&gt; a[i].points &gt;&gt; a[i].minutes;
+    int best = 0;
+    for (int i = 1; i &lt; n; i++) {
+        if (a[i].points &gt; a[best].points)
+            best = i;
+    }
+    cout &lt;&lt; a[best].name &lt;&lt; &quot; &quot; &lt;&lt; a[best].points;
+}</code></pre></details></article><article class="task"><div class="level">Средно</div><h3>3. Класиране</h3><p>Входът е като в задача 2. Сортирай участниците по намаляващи точки, нарастващо време и после име. Изведи всички записи в този ред.</p><div class="two"><div>Примерен вход<pre><code>4
+Ani 80 25
+Boris 95 30
+Viki 95 20
+Dani 70 15</code></pre></div><div>Примерен изход<pre><code>Viki 95 20
+Boris 95 30
+Ani 80 25
+Dani 70 15</code></pre></div></div><details><summary>Подсказка</summary><p>Напиши функция better и използвай sort.</p></details><details><summary>Покажи решение на C++</summary><pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+struct Student {
+    string name;
+    int points;
+    int minutes;
+};
+
+bool better(Student a, Student b) {
+    if (a.points != b.points)
+        return a.points &gt; b.points;
+    if (a.minutes != b.minutes)
+        return a.minutes &lt; b.minutes;
+    return a.name &lt; b.name;
+}
+
+int main() {
+    int n; cin &gt;&gt; n;
+    Student a[1000];
+    for (int i = 0; i &lt; n; i++)
+        cin &gt;&gt; a[i].name &gt;&gt; a[i].points &gt;&gt; a[i].minutes;
+    sort(a, a + n, better);
+    for (int i = 0; i &lt; n; i++)
+        cout &lt;&lt; a[i].name &lt;&lt; &quot; &quot; &lt;&lt; a[i].points
+             &lt;&lt; &quot; &quot; &lt;&lt; a[i].minutes &lt;&lt; &#x27;\n&#x27;;
+}</code></pre></details></article><article class="task"><div class="level">Средно</div><h3>4. Най-малка дроб</h3><p>Вход: n (1 ≤ n ≤ 1000), следват n двойки положителни числа a,b ≤ 10⁹. Изведи числителя и знаменателя на първата най-малка дроб в оригинален вид.</p><div class="two"><div>Примерен вход<pre><code>3
+2 3
+3 5
+4 7</code></pre></div><div>Примерен изход<pre><code>4 7</code></pre></div></div><details><summary>Подсказка</summary><p>Сравнявай чрез кръстосано умножение, с long long.</p></details><details><summary>Покажи решение на C++</summary><pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+struct Fraction {
+    long long num, den;
+};
+
+bool lessFraction(Fraction a, Fraction b) {
+    return a.num * b.den &lt; b.num * a.den;
+}
+int main() {
+    int n; cin &gt;&gt; n;
+    Fraction a[1000];
+    for (int i=0; i&lt;n; i++) cin &gt;&gt; a[i].num &gt;&gt; a[i].den;
+    int best = 0;
+    for (int i=1; i&lt;n; i++)
+        if (lessFraction(a[i], a[best])) best = i;
+    cout &lt;&lt; a[best].num &lt;&lt; &quot; &quot; &lt;&lt; a[best].den;
+}</code></pre></details></article><article class="task"><div class="level">Средно</div><h3>5. Най-голям правоъгълник</h3><p>Вход: n (1 ≤ n ≤ 1000), следват n реда x1 y1 x2 y2 (0 ≤ x1 < x2 ≤ 10⁶, 0 ≤ y1 < y2 ≤ 10⁶). Изведи номера (от 1) и лицето на първия правоъгълник с най-голямо лице.</p><div class="two"><div>Примерен вход<pre><code>3
+0 0 2 3
+1 1 5 4
+0 0 3 3</code></pre></div><div>Примерен изход<pre><code>2 12</code></pre></div></div><details><summary>Подсказка</summary><p>Създай функция area, която приема Rectangle.</p></details><details><summary>Покажи решение на C++</summary><pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+struct Rectangle {
+    int x1, y1, x2, y2;
+};
+
+long long area(Rectangle r) {
+    return 1LL * (r.x2 - r.x1) * (r.y2 - r.y1);
+}
+int main() {
+    int n; cin &gt;&gt; n;
+    Rectangle a[1000];
+    for (int i=0; i&lt;n; i++)
+        cin &gt;&gt; a[i].x1 &gt;&gt; a[i].y1 &gt;&gt; a[i].x2 &gt;&gt; a[i].y2;
+    int best = 0;
+    for (int i=1; i&lt;n; i++)
+        if (area(a[i]) &gt; area(a[best])) best = i;
+    cout &lt;&lt; best + 1 &lt;&lt; &quot; &quot; &lt;&lt; area(a[best]);
+}</code></pre></details></article></section><section id="olymp"><h2>8. Олимпиадни задачи</h2><p>Това са оригинални задачи от архивите на НОИ за група D. Структурата помага да организираш данните, но сама по себе си не е алгоритъм. Прочети ограниченията преди решаването.</p><article class="task"><div class="level">НОИ 2024 · Общински кръг · D3</div><h3>Сума от дроби (sumfraction)</h3><p>Упражнява представянето на дроби и обработката на двойки. Подходяща след раздела за Fraction.</p><details><summary>Насока</summary>За всяка двойка дроби пресметни числител и знаменател на сумата. Провери дали сумата е цяло число, без double. Помисли как да избегнеш повторно броене на една и съща стойност.</details><a href="https://infos.infosbg.com/files/Contests/NOI-1/2024/D/statements/D3_sumfraction.pdf" target="_blank" rel="noopener">Оригинално условие (PDF)</a></article><article class="task"><div class="level">НОИ 2026 · Областен кръг · D3</div><h3>Правоъгълници (rect)</h3><p>Представи правоъгълниците с координати. Първият подрезултат е сумата на периметрите. За пълното решение трябва да преброиш различните единични отсечки по контурите.</p><details><summary>Насока</summary>Помисли за два масива от маркировки за вертикални и хоризонтални отсечки. За големи входове търси ефективно маркиране на интервали.</details><a href="https://infos.infosbg.com/files/Contests/NOI-2/2026/D/statements/rect.pdf" target="_blank" rel="noopener">Оригинално условие (PDF)</a></article><article class="task"><div class="level">НОИ 2026 · Национален кръг · D11 · Предизвикателство</div><h3>Дроб (frac)</h3><p>Работа с двойки числител–знаменател, НОД и НОК. Изисква математическо наблюдение, не само структуриране на входа.</p><a href="https://infos.infosbg.com/files/Contests/NOI-3/2026/day1/D/statements/frac.pdf" target="_blank" rel="noopener">Оригинално условие (PDF)</a></article><p class="muted">Архиви: <a href="https://infos.infosbg.com/contests/NOI/2024">НОИ 2024</a> · <a href="https://infos.infosbg.com/contests/NOI/2026">НОИ 2026</a>. Интернет е необходим само за външните връзки.</p></section><section id="quiz"><h2>9. Провери знанията си</h2><div class="quiz" id="quizBox"></div><div class="controls"><button class="primary" id="grade">Провери отговорите</button><button id="clearQuiz">Нов опит</button><strong id="score" aria-live="polite"></strong></div></section><section id="summary"><h2>10. Запомни</h2><table><tr><th>Действие</th><th>Пример</th></tr><tr><td>Тип</td><td><code>struct Point { int x, y; };</code></td></tr><tr><td>Променлива</td><td><code>Point p = {2,3};</code></td></tr><tr><td>Поле</td><td><code>p.x = 5;</code></td></tr><tr><td>Масив</td><td><code>Point a[1000];</code></td></tr><tr><td>Поле на елемент</td><td><code>a[i].y</code></td></tr><tr><td>Сортиране</td><td><code>sort(a, a+n, cmp);</code></td></tr></table><p>Типични грешки: липсваща ; след struct; неизчислени полета; разменени индекси; размяна само на точки вместо на целия запис; нестрог компаратор; препълване при умножение.</p></section></main><footer>Учебен материал · Авторски упражнения и отделен раздел с оригинални олимпиадни задачи</footer><script>const $=id=>document.getElementById(id); const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function integer(id,min,max){const raw=$(id).value.trim(),v=Number(raw);if(!raw||!Number.isInteger(v)||v<min||v>max)throw Error('Въведи цяло число от '+min+' до '+max+'.');return v}
+let s={name:'Ani',points:80,minutes:25},t=null;
+function fields(x,n){return `<div class="record"><span>Student ${n}</span>${x?`<div class="fields"><div class="field"><small>string name</small><b>${esc(x.name)}</b></div><div class="field"><small>int points</small><b>${x.points}</b></div><div class="field"><small>int minutes</small><b>${x.minutes}</b></div></div>`:'<p>Още не е копирана.</p>'}</div>`}
+function showStruct(c){$('structCards').innerHTML=fields(s,'s')+fields(t,'t');$('structCode').textContent=c}
+$('apply').onclick=()=>{try{let name=$('sname').value.trim();if(!/^[^\s"\\]+$/.test(name))throw Error('Името трябва да бъде една дума без кавички и обратна наклонена черта.');s={name,points:integer('spoints',0,300),minutes:integer('stime',0,1000)};$('serr').textContent='';showStruct(`s.name = "${s.name}";\ns.points = ${s.points};\ns.minutes = ${s.minutes};`)}catch(e){$('serr').textContent=e.message}};
+$('copy').onclick=()=>{t={...s};showStruct('Student t = s; // копиране на всички полета')};showStruct('Student s = {"Ani", 80, 25};');
+let rows=[], searchFrames=[],sortFrames=[],si=0,bi=0;
+function better(a,b){if(a.points!==b.points)return a.points>b.points;if(a.minutes!==b.minutes)return a.minutes<b.minutes;return a.name<b.name}
+function reason(a,b){return a.points!==b.points?`${a.points} > ${b.points}`:a.minutes!==b.minutes?`Равни точки; ${a.minutes} < ${b.minutes} мин.`:`Равни точки и време; ${a.name} < ${b.name} по име`}
+function stackCode(id,lines,index){$(id).innerHTML=lines.map((l,i)=>`<div class="${i===index?'active':''}">${esc(l)}</div>`).join('')}
+const searchLines=['int best = 0;','for (int i = 1; i < n; i++) {','    if (a[i].points > a[best].points)','        best = i;','}','cout << a[best].name;'];
+const sortLines=['for (int end = n-1; end > 0; end--)','    for (int j = 0; j < end; j++)','        if (better(a[j+1], a[j]))','            swap(a[j], a[j+1]);','// Масивът е сортиран.'];
+function makeSearch(a){let best=0,f=[{i:0,best:0,line:0,msg:'Начало: best = 0.'}];for(let i=1;i<a.length;i++){f.push({i,best,line:2,msg:`i=${i}, best=${best}: ${a[i].points} > ${a[best].points}? ${a[i].points>a[best].points?'Да':'Не'}`});if(a[i].points>a[best].points){best=i;f.push({i,best,line:3,msg:`Нов най-добър индекс: best = ${best}.`})}}f.push({i:-1,best,line:5,msg:`Отговор: ${a[best].name}, ${a[best].points} точки.`});return f}
+function makeSort(a){let b=a.map(x=>({...x})),f=[{a:b.slice(),j:-1,line:0,msg:'Начало. Разменяме цели записи.'}];for(let end=b.length-1;end>0;end--){for(let j=0;j<end;j++){let yes=better(b[j+1],b[j]);f.push({a:b.slice(),j,line:2,msg:`Сравнение: better(${b[j+1].name}, ${b[j].name}) → ${yes?'true, нужна размяна':'false, без размяна'}. ${reason(b[j+1],b[j])}`});if(yes){[b[j],b[j+1]]=[b[j+1],b[j]];f.push({a:b.slice(),j,line:3,msg:`swap(a[${j}], a[${j+1}]) — разменени са всички полета.`})}}}f.push({a:b.slice(),j:-1,line:4,msg:'Класиране: '+b.map(x=>x.name).join(' → ')});return f}
+function records(a,cls){return a.map((v,i)=>`<div class="record ${cls(i)}"><span>a[${i}]</span><strong>${esc(v.name)}</strong><div>${v.points} точки</div><div>${v.minutes} минути</div></div>`).join('')}
+function drawSearch(){let f=searchFrames[si];$('searchCards').innerHTML=records(rows,i=>i===f.i&&i===f.best?'both':i===f.i?'hit':i===f.best?'best':'');stackCode('searchCode',searchLines,f.line);$('searchState').textContent=`Стъпка ${si+1}/${searchFrames.length} · ${f.msg}`;$('searchPrev').disabled=si===0;$('searchNext').disabled=si===searchFrames.length-1}
+function drawSort(){let f=sortFrames[bi];$('sortCards').innerHTML=records(f.a,i=>f.j>=0&&(i===f.j||i===f.j+1)?'hit':'');stackCode('sortCode',sortLines,f.line);$('sortState').textContent=`Стъпка ${bi+1}/${sortFrames.length} · ${f.msg}`;$('sortPrev').disabled=bi===0;$('sortNext').disabled=bi===sortFrames.length-1}
+function parseRows(raw){let a=raw.trim().split(/\n/).filter(x=>x.trim()).map(line=>{let [name,p,m,...rest]=line.trim().split(/\s+/);if(rest.length||!p||!m||!/^\d+$/.test(p)||!/^\d+$/.test(m)||+p>300||+m>1000||!/^[A-Za-z][A-Za-z0-9_]*$/.test(name))throw Error('Всеки ред: уникално латинско име, точки 0–300 и време 0–1000.');return {name,points:+p,minutes:+m}});if(a.length<1||a.length>10||new Set(a.map(x=>x.name)).size!==a.length)throw Error('Нужни са 1–10 записа с различни имена.');return a}
+function compare(){let a=rows[+$('left').value],b=rows[+$('right').value];$('compareResult').textContent=`${reason(a,b)} → better(a,b) = ${better(a,b)}`}
+function load(){try{rows=parseRows($('rows').value);$('arrerror').textContent='';searchFrames=makeSearch(rows);sortFrames=makeSort(rows);si=bi=0;for(let id of ['left','right'])$(id).innerHTML=rows.map((v,i)=>`<option value="${i}">${esc(v.name)}</option>`).join('');$('right').value=String(Math.min(1,rows.length-1));drawSearch();drawSort();compare()}catch(e){$('arrerror').textContent=e.message+' Показан е последният валиден пример.'}}
+$('load').onclick=load;$('compare').onclick=compare;$('left').onchange=compare;$('right').onchange=compare;
+for(let [prefix,fn,len,get,set] of [['search',drawSearch,()=>searchFrames.length,()=>si,v=>si=v],['sort',drawSort,()=>sortFrames.length,()=>bi,v=>bi=v]]){for(let [suffix,op] of [['Reset',()=>0],['Prev',()=>Math.max(0,get()-1)],['Next',()=>Math.min(len()-1,get()+1)],['End',()=>len()-1]])$(prefix+suffix).onclick=()=>{set(op());fn()}}
+load();
+function rectRun(){try{let x1=integer('x1',0,9),y1=integer('y1',0,9),x2=integer('x2',1,10),y2=integer('y2',1,10);if(x1>=x2||y1>=y2)throw Error('Трябва x1 < x2 и y1 < y2.');$('rectError').textContent='';let x=v=>42+v*24,y=v=>266-v*24;let svg='<svg viewBox="0 0 340 304" role="img" aria-label="Правоъгълник в координатна система">';for(let i=0;i<=10;i++){svg+=`<path d="M${x(i)} ${y(0)} V${y(10)} M${x(0)} ${y(i)} H${x(10)}" stroke="#d5e0eb" fill="none"/><text x="${x(i)}" y="286" text-anchor="middle" font-size="11">${i}</text><text x="31" y="${y(i)+4}" text-anchor="end" font-size="11">${i}</text>`}svg+=`<path d="M${x(0)} ${y(10)-12} V${y(0)} H${x(10)+12}" stroke="#344e65" fill="none" stroke-width="2"/><rect x="${x(x1)}" y="${y(y2)}" width="${(x2-x1)*24}" height="${(y2-y1)*24}" fill="#c4e6e5" stroke="#176b80" stroke-width="2"/><circle cx="${x(x1)}" cy="${y(y1)}" r="5" fill="#176b80"/><circle cx="${x(x2)}" cy="${y(y2)}" r="5" fill="#176b80"/><text x="${x(x1)+5}" y="${y(y1)-8}" font-size="12">(${x1}, ${y1})</text><text x="${x(x2)-6}" y="${y(y2)-9}" text-anchor="end" font-size="12">(${x2}, ${y2})</text><text x="302" y="270" font-size="13">x</text><text x="38" y="15" font-size="13">y</text></svg>`;$('rectViz').innerHTML=svg;$('rectResult').textContent=`Ширина ${x2-x1} · височина ${y2-y1} · лице ${(x2-x1)*(y2-y1)} · периметър ${2*(x2-x1+y2-y1)}`;$('rectCode').textContent=`Rectangle r = {${x1}, ${y1}, ${x2}, ${y2}};\narea(r) = ${x2-x1} * ${y2-y1} = ${(x2-x1)*(y2-y1)};`;}catch(e){$('rectError').textContent=e.message+' Показан е последният валиден пример.'}}
+$('rectRun').onclick=rectRun;rectRun();
+function gcd(a,b){while(b){[a,b]=[b,a%b]}return a}
+function fracRun(){try{let a=integer('an',0,100),b=integer('ad',1,100),c=integer('bn',0,100),d=integer('bd',1,100),l=a*d,r=c*b,num=l+r,den=b*d,g=gcd(num,den),cmp=l<r?'<':l>r?'>':'=';$('fracErr').textContent='';let max=Math.max(1,a/b,c/d),w=260;let svg='<svg viewBox="0 0 340 125" role="img" aria-label="Сравнение на дробите чрез ленти с общ мащаб">';for(let [y,n,denom] of [[15,a,b],[75,c,d]]){svg+=`<text x="5" y="${y+24}" font-size="15">${n}/${denom}</text><rect x="67" y="${y}" width="${w}" height="35" fill="#edf2f7" rx="4"/><rect x="67" y="${y}" width="${w*(n/denom)/max}" height="35" fill="#176b80" rx="4"/>`} $('fracViz').innerHTML=svg+'</svg>';$('fracResult').textContent=`${l} ${cmp} ${r} → ${a}/${b} ${cmp} ${c}/${d} · Сума: ${num}/${den} = ${num/g}/${den/g}`;$('fracCode').textContent=`Fraction a = {${a}, ${b}}, b = {${c}, ${d}};\n// Заместване: ${a} * ${d} = ${l}; ${c} * ${b} = ${r}\nFraction sum = {${num/g}, ${den/g}};`; }catch(e){$('fracErr').textContent=e.message+' Показан е последният валиден пример.'}}
+$('fracRun').onclick=fracRun;fracRun();
+const Q=[["Кой запис дефинира тип?", ["struct Point { int x, y; };", "Point p;", "p.x = 2;"], 0, "struct дефинира типа."], ["Как достъпваме полето points на a[2]?", ["a.points[2]", "a[2].points", "a[2][points]"], 1, "Първо избираме елемента, после полето."], ["Какво става при t = s?", ["Копират се полетата", "t и s винаги променят заедно стойностите си", "Копира се само първото поле"], 0, "При обикновена структура се копират полетата."], ["Кой оператор трябва да е след затварящата скоба на struct?", [":", ";", "!!"], 1, "Дефиницията завършва с точка и запетая."], ["Ако текущите точки са равни на максимума и искаме първия, кое условие използваме?", [">=", ">", "=="], 1, "Строго > запазва първия максимум."], ["Кое трябва да е вярно за better(a,a)?", ["true", "false", "Зависи от точките"], 1, "Компараторът е строг."], ["Как сортираме n структури с компаратор better?", ["sort(a, a+n, better);", "sort(a, better);", "sort(a[n], better);"], 0, "Посочваме началото и позицията след последния запис."], ["Коя дроб е по-малка: 2/3 или 3/5?", ["2/3", "3/5", "Равни са"], 1, "2·5=10, 3·3=9."], ["Лице на правоъгълник (1,2) – (7,6)?", ["10", "20", "24"], 2, "6·4=24."], ["Каква е сложността на едно линейно обхождане на n записа?", ["O(n)", "O(n²)", "O(log n)"], 0, "Посещаваме всеки запис веднъж."]];$('quizBox').innerHTML=Q.map((q,i)=>`<fieldset><legend>${i+1}. ${esc(q[0])}</legend>${q[1].map((x,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${esc(x)}</label>`).join('')}<div id="qf${i}"></div></fieldset>`).join('');$('grade').onclick=()=>{let score=0;Q.forEach((q,i)=>{let selected=document.querySelector(`input[name=q${i}]:checked`),ok=selected&&Number(selected.value)===q[2],f=$('qf'+i);if(ok)score++;f.className=ok?'good':'bad';f.textContent=(ok?'Вярно. ':selected?'Грешно. ':'Без отговор. ')+`Верен отговор: ${q[1][q[2]]}. ${q[3]}`});$('score').textContent=`Резултат: ${score} / ${Q.length}`};$('clearQuiz').onclick=()=>{document.querySelectorAll('#quizBox input').forEach(x=>x.checked=false);Q.forEach((_,i)=>$('qf'+i).textContent='');$('score').textContent=''};
+</script></body></html>

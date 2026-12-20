@@ -1,0 +1,126 @@
+<!doctype html><html lang="bg"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Едномерно динамично програмиране</title><style>*{box-sizing:border-box}body{margin:0;background:#eef3f8;color:#182b42;font:17px/1.65 system-ui,sans-serif}header{background:#17365d;color:white;padding:40px max(5%,calc((100% - 1040px)/2));}header h1{line-height:1.2;font-size:clamp(28px,4vw,44px);margin:10px 0}main{max-width:1080px;margin:auto;padding:20px}section{background:white;border:1px solid #d5e0ec;border-radius:16px;padding:24px;margin:20px 0}h2{color:#174a78;line-height:1.3}h3{color:#254c70}nav{display:flex;flex-wrap:wrap;gap:12px}a{color:#145caa}header a{color:white}pre{background:#14263c;color:#e5f0ff;padding:18px;border-radius:10px;overflow:auto;font-size:15px;line-height:1.5}code{font-family:Consolas,monospace}button,input,select{font:inherit}button{border:1px solid #2862a1;border-radius:8px;background:#fff;color:#174a78;padding:8px 14px;cursor:pointer}button.primary{background:#225e9b;color:white}button:disabled{opacity:.4;cursor:default}input{padding:7px;border:1px solid #aebed0;border-radius:7px;max-width:100%}.controls{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:14px 0}.demo{background:#f5f9fe;border:1px solid #cbdced;border-radius:12px;padding:16px;margin:15px 0}.cells{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.cell{min-width:52px;flex:0 0 auto;text-align:center;border:1px solid #b7c8da;border-radius:7px;background:white;padding:5px}.cell small{display:block;color:#546a80}.cell b{display:block;font-size:20px}.cell.current{background:#225e9b;color:white;border-color:#225e9b}.cell.current small{color:white}.cell.source{background:#d6f4e3;border-color:#39a36d}.cell.blocked{background:#ffe5e5;border-color:#c45c5c}.cell.future{color:#8292a5;background:#edf2f7}.formula{font-size:20px;font-weight:bold;color:#174a78;overflow-wrap:anywhere}.note{border-left:4px solid #e4a62b;background:#fff8e4;padding:12px;margin:12px 0}.ok{color:#146c3e}.bad{color:#b42318}details{border:1px solid #d7e1ed;border-radius:8px;padding:10px 14px;margin:10px 0}summary{cursor:pointer;font-weight:650;color:#174a78}.io{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.io pre{margin:0}.tag{font-size:13px;font-weight:bold;letter-spacing:1px;color:#52708e}.steps{display:flex;gap:8px;flex-wrap:wrap}.steps span{background:#e2edf9;border-radius:8px;padding:8px 12px}.quiz label{display:block;margin:5px 0}.quiz fieldset{border:0;border-bottom:1px solid #dce5ef;padding:12px 0}.quiz legend{font-weight:bold}.legend{font-size:14px;color:#53677b}.svgbox svg{width:100%;max-height:180px}.path{font-weight:bold;color:#146c3e}.muted{color:#53677b;font-size:14px}@media print{body{background:white}header{color:black;background:white}section{break-inside:avoid}button,nav{display:none}}</style><header><div>ИНФОРМАТИКА · 6. КЛАС · ИУ 2</div><h1>Едномерно динамично програмиране</h1><p>Минимум, максимум и оптимални решения</p><nav><a href="#intro">От броене към оптимизация</a><a href="#paid">Платена стълба</a><a href="#calc">Калкулатор</a><a href="#treasure">Събиране на съкровища</a><a href="#coin">Монети – предизвикателство</a><a href="#tasks">Задачи за самостоятелна работа</a><a href="#quiz">Провери знанията си</a></nav></header><main><section id="intro"><h2>От броене към оптимизация</h2><p>Динамичното програмиране (DP) решава задача чрез по-малки задачи. Записваме техните отговори в масив, за да не ги пресмятаме повторно.</p><div class="steps"><span>1. Състояние: какво е dp[i]?</span><span>2. Начални стойности</span><span>3. Преход</span><span>4. Ред на пресмятане</span><span>5. Отговор</span></div><p>Ще използваме последователно запълване на масив (bottom-up), без рекурсия.</p><p>Когато търсим най-малка цена или най-голяма печалба, не събираме всички варианти. Сравняваме ги и избираме най-добрия.</p><div class="steps"><span>Брой → сума</span><span>Цена → min</span><span>Печалба → max</span></div></section><section id="paid"><h2>Платена стълба</h2><p>От позиция 0 скачаме с 1 или 2. При стъпване върху стъпало i плащаме a[i]. Трябва да достигнем точно N. dp[i] е минималната цена за достигането му.</p><p>dp[0]=0; dp[1]=a[1]; dp[i]=a[i]+min(dp[i−1],dp[i−2]).</p><div class="demo" data-demo="paid" id="paiddemo"><div class="controls"><label>Цени <input class="param" value="4 2 7 3 6" size="11"></label><button class="primary build">Пресметни отначало</button></div><div class="error bad" role="alert"></div><div class="svgbox"></div><div class="cells"></div><div class="legend">Синьо: текуща клетка · Зелено: използвани предходни състояния · Сиво: неизчислени · Червено: забранени</div><div class="formula"></div><div class="explain"></div><div class="controls"><label>Предвиди следващата стойност <input class="guess" size="8" inputmode="numeric"></label><button class="check">Провери</button><span class="feedback" aria-live="polite"></span></div><div class="controls"><button class="reset">↺ Начало</button><button class="prev">← Назад</button><button class="next primary">Следваща стъпка →</button><button class="all">Покажи всички</button></div><div class="path"></div></div><pre><code>#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+int main() {
+    int n; cin &gt;&gt; n;
+    long long dp[100001] = {};
+    for (int i=1; i&lt;=n; i++) {
+        int a; cin &gt;&gt; a;
+        if (i==1) dp[i]=a;
+        else dp[i]=a+min(dp[i-1],dp[i-2]);
+    }
+    cout &lt;&lt; dp[n];
+    return 0;
+}</code></pre><p>O(N) време и O(N) памет.</p></section><section id="calc"><h2>Калкулатор</h2><p>От 1 можем да прибавим 1, да умножим по 2 или по 3. Търсим минимален брой операции до N. Разглеждаме последната операция: от i−1, i/2 при делимост на 2, i/3 при делимост на 3.</p><div class="demo" data-demo="calc" id="calcdemo"><div class="controls"><label>N (1–25) <input class="param" value="10" size="5"></label><button class="primary build">Пресметни отначало</button></div><div class="error bad" role="alert"></div><div class="svgbox"></div><div class="cells"></div><div class="legend">Синьо: текуща клетка · Зелено: използвани предходни състояния · Сиво: неизчислени · Червено: забранени</div><div class="formula"></div><div class="explain"></div><div class="controls"><label>Предвиди следващата стойност <input class="guess" size="8" inputmode="numeric"></label><button class="check">Провери</button><span class="feedback" aria-live="polite"></span></div><div class="controls"><button class="reset">↺ Начало</button><button class="prev">← Назад</button><button class="next primary">Следваща стъпка →</button><button class="all">Покажи всички</button></div><div class="path"></div></div><pre><code>#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+int main() {
+    int n; cin &gt;&gt; n;
+    int dp[100001] = {};
+    for (int i=2; i&lt;=n; i++) {
+        dp[i]=dp[i-1]+1;
+        if(i%2==0) dp[i]=min(dp[i],dp[i/2]+1);
+        if(i%3==0) dp[i]=min(dp[i],dp[i/3]+1);
+    }
+    cout &lt;&lt; dp[n];
+    return 0;
+}</code></pre><p>O(N) време и O(N) памет.</p></section><section id="treasure"><h2>Събиране на съкровища</h2><p>Не можем да вземем два съседни сандъка. dp[i] е максималната сума от първите i сандъка. Пропускаме i или го вземаме заедно с най-добрия резултат от първите i−2.</p><div class="demo" data-demo="treasure" id="treasuredemo"><div class="controls"><label>Монети в сандъците <input class="param" value="5 1 9 2 7 3" size="13"></label><button class="primary build">Пресметни отначало</button></div><div class="error bad" role="alert"></div><div class="svgbox"></div><div class="cells"></div><div class="legend">Синьо: текуща клетка · Зелено: използвани предходни състояния · Сиво: неизчислени · Червено: забранени</div><div class="formula"></div><div class="explain"></div><div class="controls"><label>Предвиди следващата стойност <input class="guess" size="8" inputmode="numeric"></label><button class="check">Провери</button><span class="feedback" aria-live="polite"></span></div><div class="controls"><button class="reset">↺ Начало</button><button class="prev">← Назад</button><button class="next primary">Следваща стъпка →</button><button class="all">Покажи всички</button></div><div class="path"></div></div><pre><code>#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+int main() {
+    int n; cin &gt;&gt; n;
+    long long dp[100001] = {};
+    for (int i=1; i&lt;=n; i++) {
+        int a; cin &gt;&gt; a;
+        if(i==1) dp[i]=a;
+        else dp[i]=max(dp[i-1],dp[i-2]+a);
+    }
+    cout &lt;&lt; dp[n];
+    return 0;
+}</code></pre><div class="note">dp[i] не означава, че задължително отваряме i-тия сандък. При големи суми използваме long long.</div></section><section id="coin"><h2>Монети – предизвикателство</h2><p>Имаме неограничени монети. Търсим минималния брой за точно S. Пробваме всички номинали като последна монета.</p><div class="steps"><span>6 = 4+1+1 → 3 монети</span><span>6 = 3+3 → 2 монети ✓</span></div><div class="demo" data-demo="coin" id="coindemo"><div class="controls"><label>Сума S (1–25) <input class="param" value="6" size="5"></label><label>Номинали <input class="extra" value="1 3 4" size="12"></label><button class="primary build">Пресметни отначало</button></div><div class="error bad" role="alert"></div><div class="svgbox"></div><div class="cells"></div><div class="legend">Синьо: текуща клетка · Зелено: използвани предходни състояния · Сиво: неизчислени · Червено: забранени</div><div class="formula"></div><div class="explain"></div><div class="controls"><label>Предвиди следващата стойност <input class="guess" size="8" inputmode="numeric"></label><button class="check">Провери</button><span class="feedback" aria-live="polite"></span></div><div class="controls"><button class="reset">↺ Начало</button><button class="prev">← Назад</button><button class="next primary">Следваща стъпка →</button><button class="all">Покажи всички</button></div><div class="path"></div></div><pre><code>#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+int main() {
+    int s,k; cin &gt;&gt; s &gt;&gt; k;
+    int c[20], dp[10001] = {};
+    for(int j=0;j&lt;k;j++) cin &gt;&gt; c[j];
+    for(int i=1;i&lt;=s;i++) {
+        dp[i]=i;
+        for(int j=0;j&lt;k;j++)
+            if(c[j]&lt;=i) dp[i]=min(dp[i],dp[i-c[j]]+1);
+    }
+    cout &lt;&lt; dp[s];
+    return 0;
+}</code></pre><p>Сложност O(S·K), памет O(S). Номинал 1 гарантира, че всяка сума е достижима.</p></section><section id="tasks"><h2>Задачи за самостоятелна работа</h2><article><h3>1. Платена стълба</h3><p>Първи ред N, втори ред N неотрицателни цени до 10⁹. 1 ≤ N ≤ 100 000. Изведи минималната цена за достигане на N със скокове 1 или 2 от 0.</p><div class="io"><div>Вход<pre><code>5
+4 2 7 3 6</code></pre></div><div>Изход<pre><code>11</code></pre></div></div><details><summary>Подсказка</summary>Сравни двете възможни предходни позиции.</details><details><summary>Решение на C++ (след собствен опит)</summary><pre><code>#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+int main() {
+    int n; cin &gt;&gt; n;
+    long long dp[100001] = {};
+    for (int i=1; i&lt;=n; i++) {
+        int a; cin &gt;&gt; a;
+        if (i==1) dp[i]=a;
+        else dp[i]=a+min(dp[i-1],dp[i-2]);
+    }
+    cout &lt;&lt; dp[n];
+    return 0;
+}</code></pre></details></article><article><h3>2. Калкулатор</h3><p>Дадено N (1 ≤ N ≤ 100 000). От 1 използвай +1, ×2, ×3. Изведи минималния брой операции.</p><div class="io"><div>Вход<pre><code>10</code></pre></div><div>Изход<pre><code>3</code></pre></div></div><details><summary>Подсказка</summary>Провери делимостта преди прехода от i/2 или i/3.</details><details><summary>Решение на C++ (след собствен опит)</summary><pre><code>#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+int main() {
+    int n; cin &gt;&gt; n;
+    int dp[100001] = {};
+    for (int i=2; i&lt;=n; i++) {
+        dp[i]=dp[i-1]+1;
+        if(i%2==0) dp[i]=min(dp[i],dp[i/2]+1);
+        if(i%3==0) dp[i]=min(dp[i],dp[i/3]+1);
+    }
+    cout &lt;&lt; dp[n];
+    return 0;
+}</code></pre></details></article><article><h3>3. Съкровища</h3><p>Първи ред N (1 ≤ N ≤ 100 000), втори ред N числа от 0 до 100 000. Изведи максималната сума без съседни сандъци.</p><div class="io"><div>Вход<pre><code>6
+5 1 9 2 7 3</code></pre></div><div>Изход<pre><code>21</code></pre></div></div><details><summary>Подсказка</summary>Вземи текущия или го пропусни.</details><details><summary>Решение на C++ (след собствен опит)</summary><pre><code>#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+int main() {
+    int n; cin &gt;&gt; n;
+    long long dp[100001] = {};
+    for (int i=1; i&lt;=n; i++) {
+        int a; cin &gt;&gt; a;
+        if(i==1) dp[i]=a;
+        else dp[i]=max(dp[i-1],dp[i-2]+a);
+    }
+    cout &lt;&lt; dp[n];
+    return 0;
+}</code></pre></details></article><article><h3>4. Монети</h3><p>Първи ред S K (1 ≤ S ≤ 10 000, 1 ≤ K ≤ 20), втори ред K различни номинала от 1 до S, включително 1. Изведи минималния брой монети.</p><div class="io"><div>Вход<pre><code>6 3
+1 3 4</code></pre></div><div>Изход<pre><code>2</code></pre></div></div><details><summary>Подсказка</summary>Пробвай всеки номинал като последна монета.</details><details><summary>Решение на C++ (след собствен опит)</summary><pre><code>#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+int main() {
+    int s,k; cin &gt;&gt; s &gt;&gt; k;
+    int c[20], dp[10001] = {};
+    for(int j=0;j&lt;k;j++) cin &gt;&gt; c[j];
+    for(int i=1;i&lt;=s;i++) {
+        dp[i]=i;
+        for(int j=0;j&lt;k;j++)
+            if(c[j]&lt;=i) dp[i]=min(dp[i],dp[i-c[j]]+1);
+    }
+    cout &lt;&lt; dp[s];
+    return 0;
+}</code></pre></details></article></section><section id="quiz"><h2>Провери знанията си</h2><div class="quiz"><script type="application/json">[["При минимална цена използваме:", ["sum", "min", "max"], 1, "Избираме най-малката стойност."], ["При калкулатора dp[1] е:", ["1", "0", "2"], 1, "Започваме с 1 без операции."], ["Кога можем да използваме dp[i/3]?", ["Винаги", "При i%3==0", "При нечетно i"], 1, "Последната операция трябва да е възможна."], ["Съкровища: ако вземем i, предишният оптимум е:", ["dp[i−1]", "dp[i−2]", "dp[i]"], 1, "Не вземаме съседни сандъци."], ["Минимални монети за 6 с 1,3,4:", ["3", "2", "6"], 1, "3+3 е оптимално."], ["За 100 000 сандъка с по 100 000 монети е подходящ:", ["bool", "int", "long long"], 2, "Сумата може да надхвърли int."]]</script><div class="questions"></div><div class="controls"><button class="grade primary">Провери теста</button><button class="clear">Нов опит</button><strong class="score"></strong></div></div></section></main><script>
+const ints=s=>{if(!s.trim())return [];if(!/^-?\d+(?:[ ,;]+-?\d+)*$/.test(s.trim()))throw Error('Въведи цели числа, разделени с интервал.');return s.trim().split(/[ ,;]+/).map(Number)};
+function make(type,p,e){let n,a=[],dp=[],src=[],why=[],form=[],blocked=[],parent=[];const put=(v,s,f,w,pa=null)=>{dp.push(v);src.push(s);form.push(f);why.push(w);parent.push(pa)};const num=()=>{let x=ints(p);if(x.length!==1||x[0]<1||x[0]>25)throw Error('Въведи едно число от 1 до 25.');return x[0]};
+if(['fib','stairs','robot','broken','kstep','calc','coin'].includes(type))n=num();
+if(type==='fib'){put(0,[],'F[0] = 0','Начална стойност.');put(1,[],'F[1] = 1','Начална стойност.');for(let i=2;i<=n;i++)put(dp[i-1]+dp[i-2],[i-1,i-2],`F[${i}] = ${dp[i-1]} + ${dp[i-2]}`,'Сумираме двете предходни числа.');}
+if(['stairs','robot','broken','kstep'].includes(type)){let jumps=type==='robot'?[1,3]:[1,2];if(type==='kstep'){let k=ints(e);if(k.length!==1||k[0]<1||k[0]>8)throw Error('K трябва да е от 1 до 8.');jumps=Array.from({length:k[0]},(_,i)=>i+1)}if(type==='broken'){blocked=ints(e);if(blocked.some(x=>x<1||x>=n))throw Error('Счупените стъпала трябва да са между 1 и N−1.')}put(1,[],'dp[0] = 1','Един празен път: още сме в началото.');for(let i=1;i<=n;i++){let s=jumps.filter(j=>i>=j).map(j=>i-j);if(blocked.includes(i))put(0,[],'dp['+i+'] = 0','Забранена позиция.');else put(s.reduce((v,j)=>v+dp[j],0),s,`dp[${i}] = ${s.map(j=>dp[j]).join(' + ')}`,'Разделяме пътищата според последния скок.')}}
+if(type==='calc'){put(null,[],'dp[0] не се използва','Началното число е 1.');put(0,[],'dp[1] = 0','Вече сме на 1.');for(let i=2;i<=n;i++){let s=[i-1];if(i%2===0)s.push(i/2);if(i%3===0)s.push(i/3);let b=s.reduce((x,y)=>dp[x]<=dp[y]?x:y);put(dp[b]+1,s,`dp[${i}] = 1 + min(${s.map(j=>dp[j]).join(', ')})`,'Избираме най-евтиния предходен резултат и добавяме една операция.',b)}}
+if(type==='coin'){let coins=[...new Set(ints(e))];if(!coins.includes(1)||coins.some(x=>x<1||x>25))throw Error('Номиналите трябва да са 1–25 и да съдържат 1.');put(0,[],'dp[0] = 0','За нулева сума не трябват монети.');for(let i=1;i<=n;i++){let s=coins.filter(c=>c<=i).map(c=>i-c);let b=s.reduce((x,y)=>dp[x]<=dp[y]?x:y);put(dp[b]+1,s,`dp[${i}] = 1 + min(${s.map(j=>dp[j]).join(', ')})`,'Пробваме всеки допустим номинал като последна монета.',b)}}
+if(['paid','treasure'].includes(type)){a=ints(p);if(!a.length||a.length>20||a.some(x=>x<0||x>999))throw Error('Въведи 1–20 числа от 0 до 999.');n=a.length;put(0,[],'dp[0] = 0','Преди първата позиция.');for(let i=1;i<=n;i++){let s=i===1?[0]:[i-1,i-2];if(type==='paid'){let b=s.reduce((x,y)=>dp[x]<=dp[y]?x:y);put(dp[b]+a[i-1],s,`dp[${i}] = ${a[i-1]} + min(${s.map(j=>dp[j]).join(', ')})`,'Плащаме за текущото стъпало и избираме по-евтиния път.',b)}else{let take=(i===1?0:dp[i-2])+a[i-1],skip=dp[i-1];put(Math.max(take,skip),s,`dp[${i}] = max(${skip}, ${take})`,'Пропускаме сандъка или го вземаме и пропускаме предходния.',take>skip?(i===1?0:i-2):i-1)}}}
+return {n,a,dp,src,why,form,blocked,parent,type};}
+function mount(el){let data,k;const q=s=>el.querySelector(s);function draw(){let {dp,src,form,why,blocked,a,type,parent,n}=data;const s=src[k];q('.cells').innerHTML=dp.map((v,i)=>`<div class="cell ${blocked.includes(i)?'blocked ':''}${i===k?'current':i>k?'future':s.includes(i)?'source':''}"><small>${i}${a.length&&i>0?' · a='+a[i-1]:''}</small><b>${i>k?'?':v===null?'—':v}</b></div>`).join('');q('.formula').textContent=form[k]+(dp[k]===null?'':' = '+dp[k]);q('.explain').textContent=why[k];q('.prev').disabled=k===0;q('.next').disabled=k===n;q('.check').disabled=k===n;q('.guess').disabled=k===n;q('.feedback').textContent='';q('.guess').value='';q('.path').textContent=k===n?'Краен отговор: '+dp[n]:'';
+let w=720, count=Math.min(dp.length,26), gap=690/count, y=105;let svg=`<svg viewBox="0 0 720 145" role="img" aria-label="Връзки между текущото и предходните състояния"><defs><marker id="${el.id}arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#287b54"/></marker></defs>`;let x=i=>15+(i+.5)*gap;for(let j of s){svg+=`<path d="M${x(j)} 88 Q${(x(j)+x(k))/2} ${Math.max(3,78-8*(k-j))} ${x(k)} 88" stroke="#287b54" stroke-width="2" fill="none" marker-end="url(#${el.id}arr)"/>`;}for(let i=0;i<dp.length;i++)svg+=`<circle cx="${x(i)}" cy="${y}" r="${Math.min(17,gap*.42)}" fill="${i===k?'#225e9b':blocked.includes(i)?'#efb4b4':s.includes(i)?'#a6e3bc':'#e0e9f4'}"/><text x="${x(i)}" y="109" text-anchor="middle" font-size="${gap<35?11:14}" fill="${i===k?'white':'#17365d'}">${i}</text>`;q('.svgbox').innerHTML=svg+'</svg>';
+if(k===n&&['calc','coin','paid','treasure'].includes(type)){let route=[],i=n;while(i>0&&parent[i]!==null){let j=parent[i];if(type==='coin')route.push(i-j);else if(type==='treasure'){if(dp[i]>dp[i-1])route.push(i)}else route.push(i);i=j;}if(type==='calc')route.push(1);if(type==='paid')route.push(0);q('.path').textContent+=' · '+({calc:'Числа: ',coin:'Монети: ',paid:'Стъпала: ',treasure:'Избрани сандъци: '})[type]+(route.reverse().join(' → ')||'няма');}}
+function build(){try{data=make(el.dataset.demo,q('.param').value,q('.extra')?.value||'');k=0;q('.error').textContent='';draw()}catch(e){q('.error').textContent=e.message+' (Показан е последният валиден пример.)'}}q('.build').onclick=build;q('.reset').onclick=()=>{k=0;draw()};q('.prev').onclick=()=>{if(k>0)k--;draw()};q('.next').onclick=()=>{if(k<data.n)k++;draw()};q('.all').onclick=()=>{k=data.n;draw()};q('.check').onclick=()=>{let v=q('.guess').value.trim();let f=q('.feedback');let good=v!==''&&data.dp[k+1]!==null&&Number(v)===data.dp[k+1];f.className='feedback '+(good?'ok':'bad');f.textContent=good?'Вярно! Натисни Следваща стъпка.':'Опитай пак или проследи следващата стъпка.'};build()}
+document.querySelectorAll('[data-demo]').forEach(mount);
+document.querySelectorAll('.quiz').forEach(el=>{let qs=JSON.parse(el.querySelector('script').textContent);let root=el.querySelector('.questions');root.innerHTML=qs.map((q,i)=>`<fieldset><legend>${i+1}. ${q[0]}</legend>${q[1].map((a,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${a}</label>`).join('')}<div class="result"></div></fieldset>`).join('');el.querySelector('.grade').onclick=()=>{let score=0;root.querySelectorAll('fieldset').forEach((f,i)=>{let v=f.querySelector(':checked');let good=v&&Number(v.value)===qs[i][2];if(good)score++;let r=f.querySelector('.result');r.className='result '+(good?'ok':'bad');r.textContent=(good?'Вярно. ': 'Верен отговор: '+qs[i][1][qs[i][2]]+'. ')+qs[i][3]});el.querySelector('.score').textContent=`Резултат: ${score} / ${qs.length}`};el.querySelector('.clear').onclick=()=>{root.querySelectorAll('input').forEach(x=>x.checked=false);root.querySelectorAll('.result').forEach(x=>x.textContent='');el.querySelector('.score').textContent=''}});
+</script></html>
