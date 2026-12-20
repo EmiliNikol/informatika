@@ -1,79 +1,81 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="bg">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-    <title>Интерактивна информатика</title>
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f1f5f9;
-            margin: 0;
-            color: #1e293b;
-        }
-
-        header {
-            background: #1e3a8a;
-            color: white;
-            padding: 35px;
-            text-align: center;
-        }
-
-        main {
-            max-width: 900px;
-            margin: 30px auto;
-            padding: 20px;
-        }
-
-        a {
-            display: block;
-            background: white;
-            padding: 20px;
-            margin: 12px 0;
-            border-radius: 12px;
-            text-decoration: none;
-            color: #1e40af;
-            box-shadow: 0 2px 8px #00000012;
-        }
-
-        a:hover {
-            background: #dbeafe;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Интерактивна информатика</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--bg:#f4f6fb;--paper:#fff;--text:#172b44;--sub:#53657d;--line:#dce4ef;--accent:#2458bc;--selected:#e8efff;--shadow:0 3px 14px #15345d08}
+[data-theme=dark]{color-scheme:dark;--bg:#101927;--paper:#182537;--text:#e9f0fb;--sub:#adbed1;--line:#324258;--accent:#9abcff;--selected:#233b61;--shadow:none}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #6c9bf9;outline-offset:3px}
+.layout{display:grid;grid-template-columns:278px minmax(0,1fr);min-height:100vh}
+aside{position:sticky;top:0;height:100dvh;background:var(--paper);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:23px 16px;overflow:auto}
+.brand{display:flex;align-items:center;gap:12px;padding:8px 7px 26px}.brand-mark{background:#204db2;color:white;border-radius:12px;display:grid;place-items:center;width:45px;height:45px;font-weight:800;font-family:monospace;font-size:19px;flex-shrink:0}.brand strong{display:block;line-height:1.25;font-size:16px}.brand small{color:var(--sub);font-size:12px}
+.nav-label{margin:22px 10px 8px;color:var(--sub);font-size:12px;font-weight:650}.nav-btn{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;background:transparent;border:0;border-radius:9px;padding:10px 12px;color:var(--sub);font-size:14px}.nav-btn:hover{background:var(--bg)}.nav-btn[aria-pressed=true]{background:var(--selected);color:var(--accent);font-weight:700}.nav-btn span:last-child{font-size:12px;font-weight:500;opacity:.85}
+.sidebar-foot{margin-top:auto;padding-top:24px}.sidebar-foot button{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--paper);text-align:left;color:var(--sub)}
+main{padding:32px clamp(22px,4vw,60px) 50px;max-width:1550px;width:100%;min-width:0}
+.hero{background:#1b3d73;border-radius:20px;padding:clamp(28px,5vw,55px);color:white;position:relative;overflow:hidden}.hero h1{font-size:clamp(28px,4vw,44px);line-height:1.12;letter-spacing:-.03em;margin:0 0 15px;max-width:680px}.hero p{margin:0;color:#dce8fc;max-width:570px;font-size:17px}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}.search{display:flex;align-items:center;gap:9px;flex:1;min-width:180px;border:1px solid var(--line);background:var(--paper);border-radius:11px;padding:10px 14px;color:var(--sub)}.search input{flex:1;min-width:0;width:100%;background:transparent;border:0;outline:none!important;color:var(--text)}.search:focus-within{outline:2px solid #6c9bf9}.search span{font-size:23px;line-height:1}
+select{border:1px solid var(--line);background:var(--paper);border-radius:11px;padding:10px 12px;max-width:100%}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:27px 0 13px}.section-head h2{font-size:22px;letter-spacing:-.015em;margin:0}.section-head p{font-size:14px;color:var(--sub);margin:0;text-align:right}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:15px;display:flex;flex-direction:column;text-decoration:none;padding:22px;min-height:218px;box-shadow:var(--shadow);transition:transform .15s,border-color .15s}.card:hover{transform:translateY(-3px);border-color:#6e97e0}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.topic-icon{width:46px;height:46px;display:grid;place-items:center;color:var(--accent);background:var(--selected);border-radius:10px;font:700 19px/1 monospace}.topic{color:var(--sub);font-size:12px;text-align:right}
+.card h3{margin:16px 0 8px;font-size:20px;letter-spacing:-.015em;line-height:1.3}.card p{margin:0 0 17px;color:var(--sub);font-size:14px}.card .open{color:var(--accent);font-size:14px;font-weight:700;margin-top:auto}
+.empty{border:1px dashed var(--line);padding:30px;background:var(--paper);border-radius:12px;text-align:center;color:var(--sub)}[hidden]{display:none!important}.mobilebar{display:none}.scrim{display:none}
+@media(min-width:1600px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:850px){.layout{display:block}.mobilebar{display:flex;position:sticky;top:0;z-index:5;align-items:center;justify-content:space-between;padding:12px 17px;background:var(--paper);border-bottom:1px solid var(--line)}.mobilebar button{background:var(--selected);color:var(--accent);border:0;border-radius:8px;padding:8px 12px}aside{position:fixed;left:0;top:0;bottom:0;z-index:9;width:min(86vw,305px);transform:translateX(-105%);transition:transform .2s}.menu-open aside{transform:translateX(0)}.menu-open .scrim{display:block;position:fixed;inset:0;background:#07152888;z-index:8;border:0}.hero{border-radius:14px}.section-head{flex-wrap:wrap}main{padding:20px 16px 40px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
 </head>
 <body>
-
-    <header>
-        <h1>Интерактивна информатика</h1>
-        <p>Учебни материали и състезателна подготовка</p>
-    </header>
-
-    <main>
-        <h2>6. клас — Група D</h2>
-
-        <a href="Matrix_Lesson_Grade6_Students.html">
-            Двумерни масиви
-        </a>
-
-        <a href="DP_Grade6_Lesson1.html">
-            Едномерно динамично програмиране – I
-        </a>
-
-        <a href="DP_Grade6_Lesson2.html">
-            Едномерно динамично програмиране – II
-        </a>
-
-        <a href="IU_CPP_2D_DP_Grade6.html">
-            Двумерно динамично програмиране
-        </a>
-
-        <a href="IU_CPP_Structures_Grade6.html">
-            Структури в C++
-        </a>
-    </main>
-
-</body>
-</html>
+<div class="mobilebar"><strong>Интерактивна информатика</strong><button id="menuToggle" aria-controls="sidebar" aria-expanded="false">☰ Меню</button></div>
+<button class="scrim" aria-label="Затвори менюто" tabindex="-1"></button>
+<div class="layout">
+<aside id="sidebar" aria-label="Категории">
+ <div class="brand"><div class="brand-mark">&lt;/&gt;</div><div><strong>Интерактивна<br>информатика</strong><small>Учебни материали</small></div></div>
+ <nav aria-label="Филтри на уроците">
+ <button class="nav-btn" data-category="all" aria-pressed="true"><span>Всички уроци</span><span data-count="all">5</span></button>
+ <div class="nav-label">Състезателна подготовка · C++</div>
+ <button class="nav-btn" data-category="E" aria-pressed="false"><span>Група E · 4.–5. клас</span><span data-count="E">0</span></button>
+ <button class="nav-btn" data-category="D" aria-pressed="false"><span>Група D · 6. клас</span><span data-count="D">5</span></button>
+ <button class="nav-btn" data-category="C" aria-pressed="false"><span>Група C · 7.–8. клас</span><span data-count="C">0</span></button>
+ <button class="nav-btn" data-category="B" aria-pressed="false"><span>Група B · 9.–10. клас</span><span data-count="B">0</span></button>
+ <button class="nav-btn" data-category="A" aria-pressed="false"><span>Група A · 11.–12. клас</span><span data-count="A">0</span></button>
+ <div class="nav-label">Учебни предмети</div>
+ <button class="nav-btn" data-category="informatics" aria-pressed="false"><span>Информатика</span><span data-count="informatics">0</span></button>
+ <button class="nav-btn" data-category="it" aria-pressed="false"><span>Информационни технологии</span><span data-count="it">0</span></button>
+ </nav>
+ <div class="sidebar-foot"><button id="theme" type="button" aria-pressed="false">◐ Тъмен режим</button></div>
+</aside>
+<main>
+ <header class="hero"><h1>Интерактивна информатика</h1><p>Уроци, алгоритми и състезателни задачи с интерактивни демонстрации.</p></header>
+ <div class="toolbar">
+ <label class="search"><span aria-hidden="true">⌕</span><input id="query" type="search" aria-label="Търсене на урок" placeholder="Търси урок или алгоритъм…"></label>
+ <select id="topic" aria-label="Филтриране по тема"><option value="all">Всички теми</option><option value="arrays">Масиви</option><option value="dp">Динамично програмиране</option><option value="structures">Структури</option></select>
+ </div>
+ <div class="section-head"><h2 id="heading">Всички уроци</h2><p id="results" role="status" aria-live="polite">5 урока</p></div>
+ <div class="cards" id="cards">
+ <!-- За нов урок копирай един от блоковете a.card, редактирай href, заглавие, описание, data-category и data-topic. -->
+ <a class="card" href="Matrix_Lesson_Grade6_Students.html" data-category="D" data-topic="arrays"><div class="card-top"><span class="topic-icon" aria-hidden="true">▦</span><span class="topic">Група D · Масиви</span></div><h3>Двумерни масиви</h3><p>Матрици, индекси, редове, колони и движение между съседни клетки.</p><span class="open">Отвори урока →</span></a>
+ <a class="card" href="DP_Grade6_Lesson1.html" data-category="D" data-topic="dp"><div class="card-top"><span class="topic-icon" aria-hidden="true">aₙ</span><span class="topic">Група D · DP</span></div><h3>Едномерно динамично програмиране – I</h3><p>Рекурентни зависимости, Фибоначи и броене на пътища по стълба.</p><span class="open">Отвори урока →</span></a>
+ <a class="card" href="DP_Grade6_Lesson2.html" data-category="D" data-topic="dp"><div class="card-top"><span class="topic-icon" aria-hidden="true">min</span><span class="topic">Група D · DP</span></div><h3>Едномерно динамично програмиране – II</h3><p>Оптимизация, платена стълба, калкулатор и задачи с монети.</p><span class="open">Отвори урока →</span></a>
+ <a class="card" href="IU_CPP_2D_DP_Grade6.html" data-category="D" data-topic="dp"><div class="card-top"><span class="topic-icon" aria-hidden="true">↗</span><span class="topic">Група D · DP</span></div><h3>Двумерно динамично програмиране</h3><p>Пътища в матрица, препятствия, минимална цена и състезателни задачи.</p><span class="open">Отвори урока →</span></a>
+ <a class="card" href="IU_CPP_Structures_Grade6.html" data-category="D" data-topic="structures"><div class="card-top"><span class="topic-icon" aria-hidden="true">{ }</span><span class="topic">Група D · C++</span></div><h3>Структури в C++</h3><p>Деклариране на структури, масиви от структури и сортиране по критерии.</p><span class="open">Отвори урока →</span></a>
+ </div>
+ <div id="empty" class="empty" hidden>Няма уроци по избраните критерии. Избери друга категория или промени търсенето.</div>
+</main></div>
+<script>
+const cards=[...document.querySelectorAll('.card')], buttons=[...document.querySelectorAll('.nav-btn')], query=document.getElementById('query'),topic=document.getElementById('topic');let category='all';
+function render(){const q=query.value.trim().toLocaleLowerCase('bg');let n=0;for(const c of cards){const match=(category==='all'||category===c.dataset.category)&&(topic.value==='all'||topic.value===c.dataset.topic)&&q.split(/\s+/).every(w=>c.textContent.toLocaleLowerCase('bg').includes(w));c.hidden=!match;if(match)n++}document.getElementById('empty').hidden=n!==0;document.getElementById('results').textContent=n+(n===1?' урок':' урока');document.getElementById('heading').textContent=buttons.find(b=>b.dataset.category===category).firstElementChild.textContent}
+const toggle=document.getElementById('menuToggle');function setMenu(open){document.body.classList.toggle('menu-open',open);toggle.setAttribute('aria-expanded',String(open))}
+buttons.forEach(b=>b.addEventListener('click',()=>{category=b.dataset.category;buttons.forEach(btn=>btn.setAttribute('aria-pressed',String(btn===b)));render();setMenu(false)}));
+query.addEventListener('input',render);topic.addEventListener('change',render);
+document.querySelectorAll('[data-count]').forEach(x=>x.textContent=cards.filter(c=>x.dataset.count==='all'||c.dataset.category===x.dataset.count).length);
+toggle.addEventListener('click',()=>setMenu(!document.body.classList.contains('menu-open')));document.querySelector('.scrim').addEventListener('click',()=>setMenu(false));document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+const theme=document.getElementById('theme');function setTheme(dark){document.documentElement.dataset.theme=dark?'dark':'light';theme.setAttribute('aria-pressed',String(dark));theme.textContent=dark?'☀ Светъл режим':'◐ Тъмен режим';try{localStorage.setItem('informatika-theme',dark?'dark':'light')}catch(e){}}
+try{setTheme(localStorage.getItem('informatika-theme')==='dark')}catch(e){setTheme(false)}theme.addEventListener('click',()=>setTheme(document.documentElement.dataset.theme!=='dark'));render();
+</script>
+</body></html>
